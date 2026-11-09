@@ -206,6 +206,8 @@ endif()
 
 ########################################################
 add_executable(space_converter ${SRC})
+# Single source of the version: project(... VERSION x.y.z) in the top-level CMakeLists.txt
+target_compile_definitions(space_converter PRIVATE SPACE_CONVERTER_VERSION="${PROJECT_VERSION}")
 target_link_libraries(
    space_converter 
    $<IF:$<CONFIG:Debug>,${OPENVDB_LIBRARIES_DEBUG},${OPENVDB_LIBRARIES}>

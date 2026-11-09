@@ -37,7 +37,7 @@ The build is also reorganized into an installable CMake package. HACC-related re
 - Added FIL_GRACE (GRACE HDF5 volume output) block-structured AMR meshes.
 - Added VTK PolyData (`.vtp`) particle output and VTK ImageData (`.vti`) dense output.
 - Added native Blender point-cloud import alongside Geometry Nodes particle visualization.
-- Updated BSpace to version 1.1.0 and Blender 5.0.
+- Updated BSpace to version 2.0.0 and Blender 5.0.
 - Added an exported CMake target set and package configuration.
 - Updated OpenVDB and added the BRAAS HPC render-engine submodule.
 
@@ -706,7 +706,7 @@ The new block component/decoding/scaling controls are CLI configuration fields a
 
 | Property | Main | Development |
 |---|---:|---:|
-| BSpace version | 0.3.0 | 1.1.0 |
+| BSpace version | 0.3.0 | 2.0.1 |
 | Minimum Blender version | 4.2.0 | 5.0.0 |
 
 Copyright headers were updated through 2026.
@@ -881,7 +881,7 @@ Common changes include:
 
 The Leonardo profile includes dependency and configuration-path changes.
 
-Recent `dev2` updates add LUMI-G HIP rank binding via `ROCR_VISIBLE_DEVICES`, a LUMI-D CUDA build profile, a Polaris GPU-binding helper, and corrected `--gpu` launch flags. LUMI managed memory remains disabled in the provided HIP profile for performance. NChilada subset/test helpers are available in `scripts/util/nchilada_subset.py` and `scripts/space_converter/lumi/test_nchilada.sh`; LUMI-C rendering dependency build scripts were also added.
+Recent `dev2` updates add LUMI-G HIP rank binding via `ROCR_VISIBLE_DEVICES`, a minimal CPU-only LUMI-D build profile, a Polaris GPU-binding helper, and corrected `--gpu` launch flags. LUMI managed memory remains disabled in the provided HIP profile for performance. NChilada subset/test helpers are available in `scripts/util/nchilada_subset.py` and `scripts/space_converter/lumi/test_nchilada.sh`; LUMI-C rendering dependency build scripts were also added.
 
 ## 14. Utility Changes
 
@@ -1001,7 +1001,7 @@ Use `IPIC3D_HDF5` for iPIC3D restart data.
 ### 16.3 Blender migration
 
 - Upgrade to Blender 5.0 or newer.
-- Reinstall or reload BSpace 1.1.0.
+- Reinstall or reload BSpace 2.0.1.
 - Reconfigure add-on executable paths if the installation prefix changed.
 - Choose Geometry Nodes or Point Cloud for particle extraction.
 - Revisit particle-size values because the control now acts as a radius multiplier.
@@ -1058,7 +1058,7 @@ Before promoting the development branch:
 10. Validate PLUTO scalar discovery and coordinate mapping.
 11. Export RAW, VDB, and VTP particles.
 12. Export RAW and VTI dense volumes.
-13. Connect BSpace 1.1.0 from Blender 5.0 and test volume, Geometry Nodes, and Point Cloud extraction.
+13. Connect BSpace 2.0.1 from Blender 5.0 and test volume, Geometry Nodes, and Point Cloud extraction.
 14. Test remote min/max updates and the interactive bbox object.
 15. Install the CMake package and compile a minimal external `find_package` consumer.
 16. Run all updated HPC build and launch profiles on their target platforms.

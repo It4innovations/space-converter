@@ -50,7 +50,7 @@ export CXX=CC
 
 #-----------space_converter_lumi_hip--------------
 mkdir -p ${ROOT_DIR}/build/space_converter_lumi_hip
-cd ${ROOT_DIR}/build/space_converter_lumi_hip
+cd ${ROOT_DIR}/build/space_converter_lumi_hip || exit 1
 
 make_d="${src}/space-converter"
 
@@ -60,7 +60,6 @@ make_d="${make_d} -DOPENVDB_LIBRARIES=$lib_dir/lib-linux_x64/openvdb/lib/libopen
 
 make_d="${make_d} -DWITH_HDF5=OFF"
 make_d="${make_d} -DGADGET_READ_ID=OFF"
-make_d="${make_d} -DGADGET_MAX_HSML=ON"
 
 make_d="${make_d} -DWITH_OPENVDB=ON"
 

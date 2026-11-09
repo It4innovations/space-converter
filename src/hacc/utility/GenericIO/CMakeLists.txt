@@ -98,7 +98,7 @@ target_link_libraries(genericio_lib_mpi_static
   )
 
 add_executable(gen_genericio
-    ${CMAKE_SOURCE_DIR}/tests/gen_genericio.cpp
+    ${PROJECT_SOURCE_DIR}/tests/gen_genericio.cpp
   )
 
 target_link_libraries(gen_genericio PUBLIC

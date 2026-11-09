@@ -92,7 +92,7 @@ else
 fi
 
 # Fail fast (with a clear message) if the binary cannot even start.
-# (`-h` exits non-zero when argc < 3, so check for the usage banner instead.)
+# (check for the usage banner rather than relying on the exit code.)
 if ! "$SC_BIN" -h 2>&1 | grep -q "space_converter --data-type"; then
     echo "space_converter cannot start (missing runtime libs/modules?):"
     "$SC_BIN" -h 2>&1 | head -3
@@ -497,8 +497,8 @@ else
     echo "   SKIP: genericio (gen_genericio tool not in this build — use build_spaceconverter_barng_cpu_full.sh)"
 fi
 
-# Not covered here: GADGET (the OpenGadget3 CodeBase reader needs a full
-# parameter file + real snapshot). Use a real dataset for it.
+# GADGET is covered by T10 (gadget_gas, gadget_dark_mass) with the synthetic
+# format-2 snapshot; large real snapshots are not part of the smoke tests.
 
 echo
 echo "==== smoke tests: $PASS passed, $FAIL failed ===="

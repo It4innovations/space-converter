@@ -52,7 +52,7 @@ SC_BIN=<workspace>/install/space_converter_barng_cpu_full/bin/space_converter \
     srun --jobid=<JOBID> --overlap -N1 -n1 -c16 bash tests/run_smoke_tests.sh
 ```
 
-The GPU paths (CUDA and HIP) are tested by `tests/run_gpu_tests.sh` (G1–G12, every
+The GPU paths (CUDA and HIP) are tested by `tests/run_gpu_tests.sh` (G1–G14, every
 GPU result compared against the same binary run on the CPU), on a GPU node.
 
 ## Running (cluster, never on a login node)

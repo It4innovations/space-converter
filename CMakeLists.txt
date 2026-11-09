@@ -18,7 +18,7 @@
 
 cmake_minimum_required(VERSION 3.20)
 
-project (space_converter)
+project (space_converter VERSION 2.0.1)
 
 ########################################################
 set(CMAKE_CXX_STANDARD 17)
@@ -265,7 +265,7 @@ configure_package_config_file(
 # Generate the version file for the config file
 write_basic_package_version_file(
     "${CMAKE_CURRENT_BINARY_DIR}/space_converterConfigVersion.cmake"
-    VERSION 1.0.0
+    VERSION ${PROJECT_VERSION}
     COMPATIBILITY AnyNewerVersion
 )
 

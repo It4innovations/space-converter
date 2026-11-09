@@ -22,7 +22,7 @@ bl_info = {
     "author": "Milan Jaros, Petr Strakos, Lubomir Riha",
     "description": "",
     "blender": (5, 0, 0),
-    "version": (1, 1, 0),
+    "version": (2, 0, 1),
     "location": "View3D > Sidebar > BSpace Tab",
     "warning": "",
     "category": "3D View"

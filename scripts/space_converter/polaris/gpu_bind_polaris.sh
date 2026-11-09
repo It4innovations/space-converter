@@ -19,7 +19,7 @@
 #####################################################################################################################
 
 # Per-rank GPU binding for Polaris (4x NVIDIA A100 per node).
-# Based on the gpu_bind_kar.sh pattern; Polaris uses PBS/PALS (mpiexec),
+# Based on the karolina/gpu.sh pattern; Polaris uses PBS/PALS (mpiexec),
 # so prefer PALS_LOCAL_RANKID and fall back to Slurm variables.
 
 LOCAL_RANK=$PALS_LOCAL_RANKID

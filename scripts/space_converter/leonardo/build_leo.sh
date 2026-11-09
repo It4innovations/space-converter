@@ -39,8 +39,8 @@ src=${ROOT_DIR}/src
 
 # rm -rf build/space_converter
 #-----------space_converter--------------
-mkdir ${ROOT_DIR}/build/space_converter
-cd ${ROOT_DIR}/build/space_converter
+mkdir -p ${ROOT_DIR}/build/space_converter
+cd ${ROOT_DIR}/build/space_converter || exit 1
 
 make_d="${src}/space-converter"
 
@@ -50,7 +50,6 @@ make_d="${make_d} -DOPENVDB_LIBRARIES=$lib_dir/lib-linux_x64/openvdb/lib/libopen
 
 make_d="${make_d} -DWITH_HDF5=OFF"
 make_d="${make_d} -DGADGET_READ_ID=OFF"
-make_d="${make_d} -DGADGET_MAX_HSML=OFF"
 
 make_d="${make_d} -DWITH_OPENVDB=ON"
 

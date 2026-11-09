@@ -66,6 +66,7 @@ static int run(int argc, char** argv)
 
 	// Print info
 	if (from_cl.world_rank == 0) {
+		std::cout << "SpaceConverter " << SPACE_CONVERTER_VERSION << std::endl;
 		from_cl.print_info();
 		space_data.print_info();
 	}

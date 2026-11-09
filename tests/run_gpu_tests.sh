@@ -17,7 +17,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 #####################################################################################################################
-# GPU tests G1..G12: GPU vs CPU agreement (sparse, dense, sorts, k-NN, reductions, CUB, raw particles, protocol).
+# GPU tests G1..G14: GPU vs CPU agreement (sparse, dense, sorts, k-NN, reductions, CUB, raw particles, protocol).
 #
 # Runs ON A GPU COMPUTE NODE (never on a login node), e.g.:
 #   srun --jobid=<GPU_JOBID> --overlap -N1 -n1 -c8 bash tests/run_gpu_tests.sh

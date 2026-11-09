@@ -20,8 +20,7 @@
 
 #qsub -I -l select=1 -l filesystems=home:eagle -l walltime=1:00:00 -q debug -A XXX
 
-# TODO: CHANGE TO PROJECT DIRECTORY
-cd ~/scratch/space_converter
+cd ${SPACE_ROOT:-${PWD}}   # workspace root with src/, build/, install/ (default: current directory)
 
 ROOT_DIR=${PWD}
 ml PrgEnv-gnu
@@ -47,19 +46,17 @@ export PATH=$lib_dir/cmake-3.31.9-linux-x86_64/bin:$PATH
 # rm -rf build/space-converter_polaris
 
 #-----------space-converter--------------
-mkdir ${ROOT_DIR}/build/space-converter_polaris
-cd ${ROOT_DIR}/build/space-converter_polaris
+mkdir -p ${ROOT_DIR}/build/space-converter_polaris
+cd ${ROOT_DIR}/build/space-converter_polaris || exit 1
 
 make_d="${src}/space-converter"
 
 make_d="${make_d} -DTBB_INCLUDE_DIRS=$lib_dir/lib-linux_x64/tbb/include"
 make_d="${make_d} -DOPENVDB_INCLUDE_DIRS=$lib_dir/lib-linux_x64/openvdb/include"
 make_d="${make_d} -DOPENVDB_LIBRARIES=$lib_dir/lib-linux_x64/openvdb/lib/libopenvdb.so;$lib_dir/lib-linux_x64/tbb/lib/libtbb.so" #$lib_dir/lib-linux_x64/blosc/lib/libblosc.so.1
-make_d="${make_d} -DOPENVDB_VERSION=12"
 
 make_d="${make_d} -DWITH_HDF5=OFF"
 make_d="${make_d} -DGADGET_READ_ID=OFF"
-make_d="${make_d} -DGADGET_MAX_HSML=ON"
 
 make_d="${make_d} -DWITH_OPENVDB=ON"
 

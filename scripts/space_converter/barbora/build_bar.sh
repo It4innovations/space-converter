@@ -40,26 +40,36 @@ src=${ROOT_DIR}/src
 
 #rm -rf build/space_converter_bar
 #-----------space_converter_bar--------------
-mkdir ${ROOT_DIR}/build/space_converter_bar
-cd ${ROOT_DIR}/build/space_converter_bar
+mkdir -p ${ROOT_DIR}/build/space_converter_bar
+cd ${ROOT_DIR}/build/space_converter_bar || exit 1
 
 make_d="${src}/space-converter"
 
 make_d="${make_d} -DTBB_INCLUDE_DIRS=$lib_dir/lib-linux_x64/tbb/include"
 make_d="${make_d} -DOPENVDB_INCLUDE_DIRS=$lib_dir/lib-linux_x64/openvdb/include"
 make_d="${make_d} -DOPENVDB_LIBRARIES=$lib_dir/lib-linux_x64/openvdb/lib/libopenvdb.so;$lib_dir/lib-linux_x64/tbb/lib/libtbb.so" #$lib_dir/lib-linux_x64/blosc/lib/libblosc.so.1
-make_d="${make_d} -DOPENVDB_VERSION=12"
 
 make_d="${make_d} -DWITH_HDF5=OFF"
 make_d="${make_d} -DGADGET_READ_ID=OFF"
-make_d="${make_d} -DGADGET_MAX_HSML=ON"
 
 make_d="${make_d} -DWITH_OPENVDB=ON"
 
-make_d="${make_d} -DWITH_CUDAKDTREE=ON"
+# cudaKDTree is compiled with nvcc (enable_language(CUDA)); turn it ON only with a
+# CUDA module loaded (e.g. ml CUDA/12.6.0 on the qgpu partition).
+make_d="${make_d} -DWITH_CUDAKDTREE=OFF"
 
 make_d="${make_d} -DWITH_NANOFLANN=OFF"
-make_d="${make_d} -DWITH_GENERICIO=ON"
+make_d="${make_d} -DWITH_HACC=ON"
+
+# Readers without external dependencies
+make_d="${make_d} -DWITH_RAMSES=ON"
+make_d="${make_d} -DWITH_BHAC=ON"
+# Readers that need HDF5 (load an HDF5 module first, e.g. ml HDF5/1.14.6-gompi-2025b)
+# make_d="${make_d} -DWITH_FIL=ON"
+# make_d="${make_d} -DWITH_FIL_GRACE=ON"
+# make_d="${make_d} -DWITH_IPIC3D=ON"
+# Reader that needs VTK
+# make_d="${make_d} -DWITH_PLUTO=ON"
 
 
 #make_d="${make_d} -DCMAKE_BUILD_TYPE=Debug"

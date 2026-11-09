@@ -1,4 +1,4 @@
-# Space Converter
+# Space Converter v2
 
 SpaceConverter is an MPI application that turns astrophysical and cosmological simulation output into volumetric OpenVDB/NanoVDB grids for rendering in Blender and Cycles. It reads particle (SPH, N-body, PIC) and grid (uniform, AMR) data from OpenGADGET3, ChaNGa, HACC, iPIC3D, PLUTO, RAMSES, BHAC, the Einstein Toolkit (Carpet HDF5) and GRACE, deposits it onto a sparse or dense grid with selectable SPH kernels, and scales across CPU nodes or NVIDIA (CUDA) and AMD (HIP) GPUs.
 

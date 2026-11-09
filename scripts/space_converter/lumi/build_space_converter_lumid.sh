@@ -18,7 +18,9 @@
 #
 #####################################################################################################################
 #
-# HIP (AMD MI250X, gfx90a) build of space_converter for LUMI-G.
+# Minimal CPU-only build of space_converter for LUMI-D (partition/D):
+# NanoVDB output only (OpenVDB, HACC, nanoflann, cudaKDTree and all GPU options
+# are OFF). For the HIP build for LUMI-G use build_lumi.sh.
 #
 
 cd ${SPACE_ROOT:-${PWD}}   # workspace root with src/, build/, install/ (default: current directory)
@@ -40,9 +42,7 @@ src=${ROOT_DIR}/src
 # git-lfs clone -b blender-v4.5-release  https://projects.blender.org/blender/lib-linux_x64.git
 #######################################
 
-# Cray compiler wrappers (PrgEnv-gnu): they add Cray MPICH and, with
-# partition/G (craype-accel-amd-gfx90a), also the GTL library needed for
-# GPU-aware MPI (WITH_HIP_AWARE_MPI + MPICH_GPU_SUPPORT_ENABLED=1 at runtime).
+# Cray compiler wrappers (PrgEnv-gnu): they add Cray MPICH.
 export CC=cc
 export CXX=CC
 
@@ -50,7 +50,7 @@ export CXX=CC
 
 #-----------space_converter_lumid--------------
 mkdir -p ${ROOT_DIR}/build/space_converter_lumid
-cd ${ROOT_DIR}/build/space_converter_lumid
+cd ${ROOT_DIR}/build/space_converter_lumid || exit 1
 
 make_d="${src}/space-converter"
 
@@ -60,7 +60,6 @@ make_d="${make_d} -DOPENVDB_LIBRARIES=$lib_dir/lib-linux_x64/openvdb/lib/libopen
 
 make_d="${make_d} -DWITH_HDF5=OFF"
 make_d="${make_d} -DGADGET_READ_ID=OFF"
-make_d="${make_d} -DGADGET_MAX_HSML=OFF"
 
 make_d="${make_d} -DWITH_OPENVDB=OFF"
 
@@ -69,15 +68,10 @@ make_d="${make_d} -DWITH_CUDAKDTREE=OFF"
 make_d="${make_d} -DWITH_NANOFLANN=OFF"
 make_d="${make_d} -DWITH_HACC=OFF"
 
-#----------------HIP (AMD GPU)----------------
+#----------------GPU: OFF (CPU-only build)----------------
 make_d="${make_d} -DWITH_GPU_HIP=OFF"
 make_d="${make_d} -DWITH_HIP_AWARE_MPI=OFF"
 make_d="${make_d} -DWITH_HIP_MALLOCMANAGED=OFF"
-# NOTE: hipMallocManaged on MI250X maps to slow fine-grained memory - keep OFF
-# for performance unless the data does not fit into the 64 GB of a GCD.
-
-# make_d="${make_d} -DCMAKE_HIP_ARCHITECTURES=gfx90a"
-# make_d="${make_d} -DCMAKE_HIP_COMPILER=${ROCM_PATH}/bin/amdclang++"
 
 #make_d="${make_d} -DCMAKE_BUILD_TYPE=Debug"
 make_d="${make_d} -DCMAKE_BUILD_TYPE=RelWithDebInfo"

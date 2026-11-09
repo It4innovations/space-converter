@@ -21,6 +21,11 @@
 #include <string>
 #include "data_common.h"
 
+/// Application version, injected by CMake from project(... VERSION x.y.z).
+#ifndef SPACE_CONVERTER_VERSION
+#define SPACE_CONVERTER_VERSION "unknown"
+#endif
+
 /**
  * @namespace space_converter
  * @brief Provides functionality for converting simulation data formats and

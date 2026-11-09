@@ -66,5 +66,5 @@ run_case dense6_cpu ${BIN} ${COMMON}
 # AMD GPU (HIP), one rank per GCD
 run_case dense6_gpu ${GPUSH} ${BIN} ${COMMON} --gpu
 
-echo "=========== porovnani ==========="
+echo "=========== comparison ==========="
 ls -l ${OUT}/dense6_cpu ${OUT}/dense6_gpu

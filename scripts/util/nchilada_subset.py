@@ -40,9 +40,11 @@ HEADER_FMT = ">i d Q I i"          # magic, time, numParticles, dimensions, code
 HEADER_SIZE = struct.calcsize(HEADER_FMT)
 MAGIC = 1062053
 
-# TypeHandling::DataTypeCode -> (struct char, size)
+# TypeHandling::DataTypeCode -> (struct char, size on disk)
+# XDR has a minimum size of 4 bytes: int8/uint8/int16/uint16 are stored as
+# 4-byte (un)signed words (see mySizeof() in tree_xdr.h).
 CODES = {
-    1: ("b", 1), 2: ("B", 1), 3: ("h", 2), 4: ("H", 2), 5: ("i", 4),
+    1: ("i", 4), 2: ("I", 4), 3: ("i", 4), 4: ("I", 4), 5: ("i", 4),
     6: ("I", 4), 7: ("q", 8), 8: ("Q", 8), 9: ("f", 4), 10: ("d", 8),
 }
 

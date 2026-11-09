@@ -25,6 +25,8 @@
 ## brew install git
 ## brew install git-lfs
 ## brew install cmake
+## LLVM OpenMP runtime (libomp) built/installed into $lib_dir/openmp/release/usr/local
+## (include/ and lib/libomp.dylib), used by the OpenMP_* flags below
 
 source ~/.zprofile
 
@@ -45,25 +47,21 @@ src=${ROOT_DIR}/src
 #rm -rf build/space_converter_macos
 
 #-----------space_converter--------------
-mkdir ${ROOT_DIR}/build/space_converter_macos
-cd ${ROOT_DIR}/build/space_converter_macos
+mkdir -p ${ROOT_DIR}/build/space_converter_macos
+cd ${ROOT_DIR}/build/space_converter_macos || exit 1
 
 make_d="${src}/space-converter"
 
 make_d="${make_d} -DTBB_INCLUDE_DIRS=${CYCLES_DIR_LIB}/tbb/include"
 make_d="${make_d} -DOPENVDB_INCLUDE_DIRS=${CYCLES_DIR_LIB}/openvdb/include"
 make_d="${make_d} -DOPENVDB_LIBRARIES=${CYCLES_DIR_LIB}/openvdb/lib/libopenvdb.dylib;${CYCLES_DIR_LIB}/tbb/lib/libtbb.dylib"
-make_d="${make_d} -DOPENVDB_VERSION=11"
 
-make_d="${make_d} -DZSTD_LIBRARIES=${CYCLES_DIR_LIB}/zstd/lib/libzstd.a"
 #make_d="${make_d} -DBLOSC_LIBRARIES=${CYCLES_DIR_LIB}/c-blosc/1.21.0-GCC-10.2.0/lib64/libblosc.so"
 #make_d="${make_d} -DZLIB_LIBRARIES=${CYCLES_DIR_LIB}/zlib/1.2.12-GCCcore-12.2.0/lib64/libz.so"
 
-make_d="${make_d} -DBOOST_INCLUDE_DIRS=${CYCLES_DIR_LIB}/boost/include"
 #make_d="${make_d} -DBOOST_LIBRARIES=${CYCLES_DIR_LIB}/boost/lib/libzstd.a"
 
 make_d="${make_d} -DGADGET_READ_ID=ON"
-make_d="${make_d} -DGADGET_MAX_HSML=ON"
 
 #make_d="${make_d} -DCMAKE_BUILD_TYPE=Debug"
 make_d="${make_d} -DCMAKE_BUILD_TYPE=RelWithDebInfo"

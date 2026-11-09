@@ -20,13 +20,19 @@
 
 ml purge
 
-ml cmake
-ml cuda/11.8
+# same modules as build_leo.sh
 ml openmpi
+ml cuda/12.2
+ml gcc/12.2.0
 
 ROOT_DIR=${PWD}
 
-cosmo25_nc_path=  # TODO: set path to the NChilada data directory
+# NChilada data directory (can also be set from the environment)
+cosmo25_nc_path=${cosmo25_nc_path:-}
+if [ -z "${cosmo25_nc_path}" ]; then
+    echo "run_leo.sh: set cosmo25_nc_path to the NChilada data directory" >&2
+    exit 1
+fi
 
 echo "===================RUN"
 
@@ -37,7 +43,8 @@ data=${ROOT_DIR}/data
 out=${ROOT_DIR}/out
 mkdir -p ${out}
 
-export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:${lib_dir}/openvdb/lib64
+# OpenVDB/TBB from the Blender lib-linux_x64 package used by build_leo.sh
+export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:${lib_dir}/lib-linux_x64/openvdb/lib:${lib_dir}/lib-linux_x64/tbb/lib
 
 srun -u ${install}/bin/space_converter --data-type CHANGA_NCHILADA --nc-dir ${cosmo25_nc_path} --output-path ${out} --grid-dim 1000 --port 5000
 

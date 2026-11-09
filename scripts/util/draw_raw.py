@@ -16,9 +16,12 @@
 #
 #####################################################################################################################
 
-#f:\\temp\\Gas_smoothlength_100_100_100_float.vdb
-#f:\\temp\\Gas_BFieldz_100_100_100_float.vdb
-#f:\\temp\\Gas_BFieldz_100_100_100_float.raw
+# Developer helper: view slices of a dense RAW volume written by space_converter
+# (--dense-file 1, little-endian float32, x fastest), and a few kernel experiments.
+#
+# Usage: python draw_raw.py <file.raw> NX [NY NZ] [--slice Z]
+
+import sys
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -34,9 +37,13 @@ def read_vdb(filename, dim):
 
     return array
 
-def read_raw(filename, dim):
-    array = np.fromfile(filename, dtype=np.float32)
-    array = array.reshape((dim, dim, dim))    
+def read_raw(filename, dim, dim_y=None, dim_z=None):
+    """Read a RAW float32 volume; returns an array of shape (z, y, x)."""
+    nx = dim
+    ny = dim if dim_y is None else dim_y
+    nz = dim if dim_z is None else dim_z
+    array = np.fromfile(filename, dtype="<f4")
+    array = array.reshape((nz, ny, nx))  # x is the fastest axis
 
     return array
 
@@ -61,16 +68,16 @@ def draw_slice_ramp(array1, s):
     #vmin = np.min(array1) / 10000
     #vmax = np.max(array1) / 10000
     
-    # Extract the slice at index 50 along the first axis
+    # array1 has shape (z, y, x): take the slice z = s
     slice_50 = array1[s, :, :]
 
     # Plot the slice using a color ramp
     plt.figure(figsize=(10, 10))
     plt.imshow(slice_50, cmap='viridis') #, vmin=vmin, vmax=vmax)  # You can use other colormaps like 'plasma', 'inferno', etc.
     plt.colorbar(label="Intensity")  # Add a colorbar to show the intensity scale
-    plt.title(f"Slice at Index {s} (x={s}) with Color Ramp")
-    plt.xlabel("Y-axis")
-    plt.ylabel("Z-axis")
+    plt.title(f"Slice z={s} with Color Ramp")
+    plt.xlabel("X-axis")
+    plt.ylabel("Y-axis")
     plt.show()
 
 def draw_radius(array1, max_radius):
@@ -320,20 +327,21 @@ def test3():
     #print(kernels)
 
 
-array1 = read_raw("f:\\temp\\Gas_B_50_50_50_float.raw", 50)
-#array2 = read_vdb("f:\\temp\\Gas_B.vdb", 50)
-#print_info2(array1, array2)
-#for s in range(0, 50, 10):
-#    draw_slice_ramp(array1,s)
-draw_slice_ramp(array1,25)
+def main(argv):
+    import argparse
+    parser = argparse.ArgumentParser(description="Show a z-slice of a space_converter RAW volume")
+    parser.add_argument("raw", help="RAW file (float32, x fastest)")
+    parser.add_argument("dims", type=int, nargs="+", help="NX, or NX NY NZ")
+    parser.add_argument("--slice", type=int, default=None, help="z index (default: middle)")
+    args = parser.parse_args(argv)
+    if len(args.dims) not in (1, 3):
+        parser.error("give NX or NX NY NZ")
+    nx, ny, nz = (args.dims * 3) if len(args.dims) == 1 else args.dims
+    array1 = read_raw(args.raw, nx, ny, nz)
+    print_info1(array1)
+    draw_slice_ramp(array1, nz // 2 if args.slice is None else args.slice)
+    return 0
 
-# array3 = read_vdb("f:\\temp\\Gas_smoothlength_100_100_100_float.vdb", 100)
-# print_info1(array3)
-# print_info1(array3[50, :, :])
-#draw_radius(array3, 1490.9967)
 
-#voxelization2D()
-#gauss3d()
-#test_gaus3d()
-#test2()
-#test3()
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -37,6 +37,7 @@ namespace space_converter {
 	static void usage(int exit_code = 0, bool print = true)
 	{
 		if (print) {
+		std::cout << "SpaceConverter " << SPACE_CONVERTER_VERSION << "\n" << std::endl;
 		std::cout << "./space_converter --data-type [GADGET, GADGET_SIMPLE, CHANGA_TIPSY, CHANGA_NCHILADA, HACC_GENERICIO, HACC_BIN, IPIC3D_HDF5, PLUTO_VTK, RAMSES, BHAC, FIL, FIL_GRACE] <options> <args>" << std::endl;
 
 		// === General Options ===
@@ -101,6 +102,7 @@ namespace space_converter {
 		std::cout << "\t--gpu-chunk N                      : GPU particle chunk: 0 = stream only if the particle cache does not fit the GPU (default), N > 0 = chunks of N particles, -1 = never stream" << std::endl;
 #endif
 		std::cout << "\t-h, --help                         : Display this usage information" << std::endl;
+		std::cout << "\t-v, --version                      : Display the version and exit" << std::endl;
 
 		std::cout << "\nNote: without --export/--info the converter starts as a TCP server for the bspace" << std::endl;
 		std::cout << "Blender addon. Some parameters exist only in that protocol and cannot be set here:" << std::endl;
@@ -359,6 +361,20 @@ namespace space_converter {
 	void parse_args(FromCL& from_cl, common::SpaceData &space_data, int argc, char** argv)
 	{
 		g_parse_rank = from_cl.world_rank;
+
+		// --version and --help work on their own, without --data-type
+		for (int i = 1; i < argc; i++) {
+			const std::string arg = argv[i];
+			if (arg == "-v" || arg == "--version") {
+				if (from_cl.world_rank == 0) {
+					std::cout << "SpaceConverter " << SPACE_CONVERTER_VERSION << std::endl;
+				}
+				exit(0);
+			}
+			if (arg == "-h" || arg == "--help") {
+				usage(0, from_cl.world_rank == 0);
+			}
+		}
 
 		// Require at least the program name + --data-type + its value
 		if (argc < 3) {

@@ -53,19 +53,17 @@ src=${ROOT_DIR}/src
 #rm -rf build/space_converter_kar
 
 #-----------space_converter--------------
-mkdir ${ROOT_DIR}/build/space_converter_kar
-cd ${ROOT_DIR}/build/space_converter_kar
+mkdir -p ${ROOT_DIR}/build/space_converter_kar
+cd ${ROOT_DIR}/build/space_converter_kar || exit 1
 
 make_d="${src}/space-converter"
 
 make_d="${make_d} -DTBB_INCLUDE_DIRS=$lib_dir/lib-linux_x64/tbb/include"
 make_d="${make_d} -DOPENVDB_INCLUDE_DIRS=$lib_dir/lib-linux_x64/openvdb/include"
 make_d="${make_d} -DOPENVDB_LIBRARIES=$lib_dir/lib-linux_x64/openvdb/lib/libopenvdb.so;$lib_dir/lib-linux_x64/tbb/lib/libtbb.so" #$lib_dir/lib-linux_x64/blosc/lib/libblosc.so.1
-make_d="${make_d} -DOPENVDB_VERSION=12"
 
 make_d="${make_d} -DWITH_HDF5=OFF"
 make_d="${make_d} -DGADGET_READ_ID=OFF"
-make_d="${make_d} -DGADGET_MAX_HSML=ON"
 
 make_d="${make_d} -DWITH_OPENVDB=ON"
 
