@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: bold; fill: #222; }
+      .h { font-size: 15px; font-weight: bold; fill: #222; }
+      .hs { font-size: 12px; fill: #555; font-style: italic; }
+      .t { font-size: 12.5px; fill: #222; }
+      .tb { font-size: 12.5px; font-weight: bold; fill: #222; }
+      .m { font-size: 12px; fill: #1f3f6a; font-family: Consolas, 'Courier New', monospace; }
+      .s { font-size: 11.5px; fill: #555; }
+      .stage { stroke-width: 1.6; rx: 10; }
+      .rd { fill: #f3f3f3; stroke: #777; }
+      .pp { fill: #e8f0fa; stroke: #1f5fa8; }
+      .cv { fill: #e9f5e6; stroke: #3b7d2c; }
+      .vm { fill: #fdf1e2; stroke: #c0631a; }
+      .rdn { fill: #f2eafa; stroke: #6b3fa0; }
+      .fn { fill: #fff8d9; stroke: #a08000; }
+      .out { fill: #ffffff; stroke: #444; }
+      .sub { fill: #ffffff; stroke: #aaa; stroke-width: 1; }
+      .ln { stroke: #333; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1400" height="900" fill="#ffffff"/>
+  <text x="700" y="34" text-anchor="middle" class="title">SpaceConverter conversion pipeline (per MPI rank, then reduced on rank 0)</text>
+
+  <!-- ============ A: readers ============ -->
+  <rect x="20" y="60" width="330" height="380" class="stage rd"/>
+  <text x="185" y="84" text-anchor="middle" class="h">1. Readers</text>
+  <text x="185" y="102" text-anchor="middle" class="hs">ConvertVDBBase adapters (src/&lt;format&gt;/)</text>
+  <text x="36" y="130" class="tb">--data-type</text><text x="220" y="130" class="tb">CMake option</text>
+  <line x1="34" y1="137" x2="336" y2="137" stroke="#bbb"/>
+  <text x="36" y="156" class="m">GADGET, GADGET_SIMPLE</text><text x="220" y="156" class="s">always built</text>
+  <text x="36" y="176" class="m">CHANGA_TIPSY</text><text x="220" y="176" class="s">always built</text>
+  <text x="36" y="196" class="m">CHANGA_NCHILADA</text><text x="220" y="196" class="s">always built</text>
+  <text x="36" y="216" class="m">HACC_GENERICIO, HACC_BIN</text><text x="220" y="216" class="s">WITH_HACC</text>
+  <text x="36" y="236" class="m">IPIC3D_HDF5</text><text x="220" y="236" class="s">WITH_IPIC3D</text>
+  <text x="36" y="256" class="m">PLUTO_VTK</text><text x="220" y="256" class="s">WITH_PLUTO</text>
+  <text x="36" y="276" class="m">RAMSES</text><text x="220" y="276" class="s">WITH_RAMSES</text>
+  <text x="36" y="296" class="m">BHAC</text><text x="220" y="296" class="s">WITH_BHAC</text>
+  <text x="36" y="316" class="m">FIL</text><text x="220" y="316" class="s">WITH_FIL</text>
+  <text x="36" y="336" class="m">FIL_GRACE</text><text x="220" y="336" class="s">WITH_FIL_GRACE</text>
+  <line x1="34" y1="350" x2="336" y2="350" stroke="#bbb"/>
+  <text x="36" y="370" class="t">init_lib(): every rank reads its share</text>
+  <text x="36" y="388" class="t">(particle range, files, AMR blocks)</text>
+  <text x="36" y="410" class="t">accessors per particle id: type, position,</text>
+  <text x="36" y="428" class="t">block value, hsml, mass, rho</text>
+
+  <!-- ============ B: preprocessing ============ -->
+  <rect x="390" y="60" width="440" height="380" class="stage pp"/>
+  <text x="610" y="84" text-anchor="middle" class="h">2. Preprocessing – once per run</text>
+  <text x="610" y="102" text-anchor="middle" class="hs">init_converter(), find_bbox()  (data_processing.cpp)</text>
+  <rect x="404" y="114" width="412" height="66" rx="6" class="sub"/>
+  <text x="414" y="133" class="tb">CacheManager (find_particle_positions)</text>
+  <text x="414" y="151" class="t">per-type compact arrays: pos, radius, mass, rho, values</text>
+  <text x="414" y="169" class="t">+ compact slot → reader-id map, iteration order</text>
+  <rect x="404" y="188" width="412" height="48" rx="6" class="sub"/>
+  <text x="414" y="207" class="tb">optional k-NN radius / density</text>
+  <text x="414" y="225" class="t">nanoflann (CPU) or cudaKDTree; MPI cycling; radius file</text>
+  <rect x="404" y="244" width="412" height="48" rx="6" class="sub"/>
+  <text x="414" y="263" class="tb">optional ordering</text>
+  <text x="414" y="281" class="t">--sort-by-radius, --sort-by-non-overlap (Morton codes)</text>
+  <rect x="404" y="300" width="412" height="48" rx="6" class="sub"/>
+  <text x="414" y="319" class="tb">--gpu: upload exported type to the device</text>
+  <text x="414" y="337" class="t">resident cache, or chunked streaming (--gpu-chunk)</text>
+  <rect x="404" y="356" width="412" height="74" rx="6" class="sub"/>
+  <text x="414" y="375" class="tb">global bounding box (MPI_Allreduce)</text>
+  <text x="414" y="393" class="t">padded by 1 unit, symmetrised to a cube of edge</text>
+  <text x="414" y="411" class="t">bbox_size_orig (or fixed by --bbox-orig)</text>
+  <text x="414" y="427" class="s">alternative: --skip-cache-manager streams 1 M-particle chunks</text>
+
+  <!-- ============ C: conversion ============ -->
+  <rect x="870" y="60" width="510" height="380" class="stage cv"/>
+  <text x="1125" y="84" text-anchor="middle" class="h">3. Conversion – per request</text>
+  <text x="1125" y="102" text-anchor="middle" class="hs">convert_to_grid() → convert_vdb_kernel.{h,cpp,cu}</text>
+  <rect x="884" y="114" width="482" height="48" rx="6" class="sub"/>
+  <text x="894" y="133" class="tb">select block values</text>
+  <text x="894" y="151" class="t">magnitude or --block-comp N, then --block-exp10, --block-scale K</text>
+  <rect x="884" y="170" width="482" height="48" rx="6" class="sub"/>
+  <text x="894" y="189" class="tb">process_particle(): filters</text>
+  <text x="894" y="207" class="t">animation frame, zoom box (--bbox), --bbox-sphere, value filters</text>
+  <rect x="884" y="226" width="482" height="48" rx="6" class="sub"/>
+  <text x="894" y="245" class="tb">sparse (dense-type 0)</text>
+  <text x="894" y="263" class="t">1 particle → 1 voxel key, values of equal voxels summed</text>
+  <rect x="884" y="282" width="482" height="66" rx="6" class="sub"/>
+  <text x="894" y="301" class="tb">dense (dense-type 1–6): fill_voxels() SPH splat</text>
+  <text x="894" y="319" class="t">Cubic, Quintic, Wendland C2/C4/C6/C8 over the support sphere;</text>
+  <text x="894" y="337" class="t">or --dense-loop-over-voxels (KD-tree query per voxel)</text>
+  <rect x="884" y="356" width="482" height="30" rx="6" class="sub"/>
+  <text x="894" y="376" class="tb">raw particles: </text><text x="992" y="376" class="t">copy position and block (no voxelisation)</text>
+  <text x="884" y="410" class="t">One kernel source for CPU (OpenMP, omp atomic) and</text>
+  <text x="884" y="428" class="t">GPU (CUDA / HIP kernels, atomicAdd)</text>
+
+  <!-- arrows row 1 -->
+  <line x1="350" y1="250" x2="388" y2="250" class="ln" marker-end="url(#arr)"/>
+  <line x1="830" y1="250" x2="868" y2="250" class="ln" marker-end="url(#arr)"/>
+  <!-- C down to D -->
+  <path d="M1125,440 L1125,462 L215,462 L215,488" class="ln" marker-end="url(#arr)"/>
+
+  <!-- ============ D: voxel managers ============ -->
+  <rect x="20" y="490" width="390" height="390" class="stage vm"/>
+  <text x="215" y="514" text-anchor="middle" class="h">4. Voxel managers</text>
+  <text x="215" y="532" text-anchor="middle" class="hs">VDBParticles holds one of them</text>
+  <rect x="34" y="544" width="362" height="84" rx="6" class="sub"/>
+  <text x="44" y="563" class="tb">dense: VoxelDenseManager</text>
+  <text x="44" y="581" class="m">VoxelCPUDenseManager</text>
+  <text x="44" y="599" class="m">VoxelGPUDenseManager</text>
+  <text x="44" y="618" class="s">bbox_dim³ floats + weight buffer (norm 1, 2)</text>
+  <rect x="34" y="636" width="362" height="146" rx="6" class="sub"/>
+  <text x="44" y="655" class="tb">sparse: VoxelSparseManager</text>
+  <text x="44" y="674" class="m">VoxelOpenVDBManager&lt;float|Vec3f&gt;</text>
+  <text x="44" y="693" class="m">VoxelNanoVDBManager&lt;float|Vec3f&gt;</text>
+  <text x="44" y="712" class="m">VoxelGPUManagerSortReduce</text>
+  <text x="56" y="730" class="s">CUB/hipCUB radix sort + reduce-by-key</text>
+  <text x="44" y="750" class="m">VoxelOpenMPManager</text>
+  <text x="56" y="768" class="s">hash table (in the code, not chosen by create_grid)</text>
+  <rect x="34" y="790" width="362" height="48" rx="6" class="sub"/>
+  <text x="44" y="809" class="tb">raw: RawParticles</text>
+  <text x="44" y="827" class="s">named fields {name, num_comp, float values}</text>
+  <text x="34" y="862" class="s">selected in create_grid() from dense/sparse, --nanovdb, --cub, --gpu</text>
+
+  <!-- ============ E: reduction ============ -->
+  <rect x="450" y="490" width="300" height="390" class="stage rdn"/>
+  <text x="600" y="514" text-anchor="middle" class="h">5. MPI reduction</text>
+  <text x="600" y="532" text-anchor="middle" class="hs">reduction()</text>
+  <text x="464" y="562" class="tb">dense</text>
+  <text x="464" y="582" class="t">MPI_Reduce(SUM) to rank 0 in</text>
+  <text x="464" y="600" class="t">chunks of ≤ 2·10⁹ elements;</text>
+  <text x="464" y="618" class="t">device buffers with CUDA/HIP-aware</text>
+  <text x="464" y="636" class="t">MPI, otherwise host staging</text>
+  <text x="464" y="672" class="tb">sparse and raw particles</text>
+  <text x="464" y="692" class="t">binary tree, ⌈log₂ P⌉ steps:</text>
+  <text x="464" y="710" class="t">serialize → MPI send (chunked)</text>
+  <text x="464" y="728" class="t">→ deserialize → merge</text>
+  <text x="464" y="746" class="t">(CUB manager: GPU-direct if GPU-aware MPI)</text>
+  <text x="464" y="782" class="tb">animation</text>
+  <text x="464" y="802" class="t">one frame per rank; dense grids stay</text>
+  <text x="464" y="820" class="t">per rank, sparse/raw grids are tree-</text>
+  <text x="464" y="838" class="t">merged for --anim-merge / frame extract</text>
+
+  <!-- ============ F: finalisation ============ -->
+  <rect x="790" y="490" width="290" height="390" class="stage fn"/>
+  <text x="935" y="514" text-anchor="middle" class="h">6. Finalisation</text>
+  <text x="935" y="532" text-anchor="middle" class="hs">finalize_grid()</text>
+  <text x="804" y="562" class="tb">dense normalisation (--dense-norm)</text>
+  <text x="804" y="582" class="t">0 none · 1 ÷ count · 2 ÷ Σ W (SPH)</text>
+  <text x="804" y="600" class="t">3 ÷ voxel volume (transform_scale³)</text>
+  <text x="804" y="618" class="t">non-finite results → 0</text>
+  <text x="804" y="654" class="tb">conversion / serialisation</text>
+  <text x="804" y="674" class="t">dense → OpenVDB / NanoVDB / CUB</text>
+  <text x="804" y="692" class="t">sparse manager → bytes</text>
+  <text x="804" y="710" class="t">zero and non-finite voxels inactive</text>
+  <text x="804" y="746" class="tb">metadata</text>
+  <text x="804" y="766" class="t">grid name "density", fog volume,</text>
+  <text x="804" y="784" class="t">voxel size = transform_scale;</text>
+  <text x="804" y="802" class="t">min/max of particle values and</text>
+  <text x="804" y="820" class="t">of the reduced grid</text>
+
+  <!-- ============ G: outputs ============ -->
+  <rect x="1120" y="490" width="260" height="390" class="stage out"/>
+  <text x="1250" y="514" text-anchor="middle" class="h">7. Output</text>
+  <text x="1250" y="532" text-anchor="middle" class="hs">send_vdb() / send_path() / save_*()</text>
+  <text x="1134" y="562" class="tb">TCP response (rank 0)</text>
+  <text x="1134" y="582" class="t">file type 1 OpenVDB, 2 NanoVDB,</text>
+  <text x="1134" y="600" class="t">3 path, 4 raw particles, 5 CUB</text>
+  <text x="1134" y="618" class="t">+ min/max values + frame count</text>
+  <text x="1134" y="654" class="tb">files (--output-path / -f)</text>
+  <text x="1134" y="674" class="t">.vdb · .nvdb · .cub</text>
+  <text x="1134" y="692" class="t">--dense-file 1 RAW, 2 VTI</text>
+  <text x="1134" y="710" class="t">--raw-particles 1 RAW,</text>
+  <text x="1134" y="728" class="t">2 VDB points, 3 VTP</text>
+  <text x="1134" y="746" class="t">--save-mpi-rank: per-rank grids</text>
+  <text x="1134" y="782" class="tb">animation paths</text>
+  <text x="1134" y="802" class="t">every rank saves its frame;</text>
+  <text x="1134" y="820" class="t">the path is returned to Blender</text>
+
+  <!-- arrows row 2 -->
+  <line x1="410" y1="685" x2="448" y2="685" class="ln" marker-end="url(#arr)"/>
+  <line x1="750" y1="685" x2="788" y2="685" class="ln" marker-end="url(#arr)"/>
+  <line x1="1080" y1="685" x2="1118" y2="685" class="ln" marker-end="url(#arr)"/>
+</svg>

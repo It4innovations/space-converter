@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1080" viewBox="0 0 1300 1080" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3b7d2c"/>
+    </marker>
+    <marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0631a"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: bold; fill: #222; }
+      .h { font-size: 14px; font-weight: bold; fill: #222; }
+      .t { font-size: 12.5px; fill: #222; }
+      .m { font-size: 12px; fill: #1f3f6a; font-family: Consolas, 'Courier New', monospace; }
+      .s { font-size: 11.5px; fill: #555; }
+      .phase { font-size: 13px; font-weight: bold; fill: #444; }
+      .life { stroke: #888; stroke-width: 1.4; stroke-dasharray: 6 4; }
+      .act { fill: #dbe9f8; stroke: #1f5fa8; }
+      .actg { fill: #e6f4e2; stroke: #3b7d2c; }
+      .req { stroke: #1f5fa8; stroke-width: 1.8; fill: none; }
+      .rep { stroke: #3b7d2c; stroke-width: 1.8; fill: none; }
+      .mpi { stroke: #6b3fa0; stroke-width: 1.6; fill: none; }
+      .ren { stroke: #c0631a; stroke-width: 1.8; fill: none; stroke-dasharray: 7 4; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1300" height="1080" fill="#ffffff"/>
+  <text x="650" y="32" text-anchor="middle" class="title">TCP protocol: BSPACE ↔ space_converter (local mode) and the remote-mode relay</text>
+
+  <!-- participants -->
+  <rect x="60" y="52" width="220" height="50" rx="6" class="actg"/>
+  <text x="170" y="74" text-anchor="middle" class="h">BSPACE add-on</text>
+  <text x="170" y="92" text-anchor="middle" class="s">Blender, Python socket client</text>
+  <rect x="390" y="52" width="230" height="50" rx="6" fill="#fdebd9" stroke="#c0631a" stroke-dasharray="5 3"/>
+  <text x="505" y="74" text-anchor="middle" class="h">cyclesphi_space</text>
+  <text x="505" y="92" text-anchor="middle" class="s">remote mode only (relay + renderer)</text>
+  <rect x="730" y="52" width="220" height="50" rx="6" class="act"/>
+  <text x="840" y="74" text-anchor="middle" class="h">space_converter rank 0</text>
+  <text x="840" y="92" text-anchor="middle" class="s">listens on --port (default 5000)</text>
+  <rect x="1040" y="52" width="220" height="50" rx="6" class="act"/>
+  <text x="1150" y="74" text-anchor="middle" class="h">ranks 1 … P−1</text>
+  <text x="1150" y="92" text-anchor="middle" class="s">MPI only, no socket</text>
+
+  <line x1="170" y1="102" x2="170" y2="900" class="life"/>
+  <line x1="505" y1="102" x2="505" y2="900" class="life" stroke="#c0631a"/>
+  <line x1="840" y1="102" x2="840" y2="900" class="life"/>
+  <line x1="1150" y1="102" x2="1150" y2="900" class="life"/>
+
+  <!-- connect -->
+  <text x="20" y="135" class="phase">0</text>
+  <line x1="170" y1="140" x2="834" y2="140" class="req" marker-end="url(#arr)"/>
+  <text x="300" y="133" class="t">TCP connect (IPv4); rank 0 accepts one client at a time</text>
+
+  <!-- Info -->
+  <text x="20" y="182" class="phase">1</text>
+  <text x="40" y="182" class="phase">Info</text>
+  <line x1="170" y1="190" x2="834" y2="190" class="req" marker-end="url(#arr)"/>
+  <text x="300" y="183" class="m">int message_type = 1</text>
+  <line x1="840" y1="200" x2="1144" y2="200" class="mpi" marker-end="url(#arrP)"/>
+  <text x="890" y="194" class="s">MPI_Bcast(message_type)</text>
+  <line x1="834" y1="236" x2="176" y2="236" class="rep" marker-end="url(#arrG)"/>
+  <text x="250" y="230" class="m">int anim_type, int anim_start, int anim_end, int text_size, char text[text_size]</text>
+  <text x="250" y="252" class="s">text: one line "particle-name;type-id;block-name;block-id" per available type/block</text>
+  <line x1="170" y1="282" x2="834" y2="282" class="req" marker-end="url(#arr)"/>
+  <text x="300" y="276" class="m">int ack</text>
+
+  <!-- BBOX -->
+  <text x="20" y="312" class="phase">2</text>
+  <text x="40" y="312" class="phase">BBOX</text>
+  <line x1="170" y1="320" x2="834" y2="320" class="req" marker-end="url(#arr)"/>
+  <text x="300" y="313" class="m">int 3, int particle_type, int block_name_id</text>
+  <line x1="840" y1="330" x2="1144" y2="330" class="mpi" marker-end="url(#arrP)"/>
+  <text x="890" y="346" class="s">MPI_Bcast(type, block)</text>
+  <rect x="832" y="352" width="16" height="40" class="act"/>
+  <rect x="1142" y="352" width="16" height="40" class="act"/>
+  <text x="866" y="376" class="s">find_bbox(type): MPI_Allreduce min/max</text>
+  <line x1="834" y1="408" x2="176" y2="408" class="rep" marker-end="url(#arrG)"/>
+  <text x="300" y="402" class="m">float bbox_min[3], float bbox_max[3]   (object space)</text>
+  <line x1="170" y1="430" x2="834" y2="430" class="req" marker-end="url(#arr)"/>
+  <text x="300" y="424" class="m">int ack</text>
+
+  <!-- Data -->
+  <text x="20" y="474" class="phase">3</text>
+  <text x="40" y="474" class="phase">Data</text>
+  <line x1="170" y1="482" x2="834" y2="482" class="req" marker-end="url(#arr)"/>
+  <text x="200" y="475" class="m">int 2, then 80-byte request (native little-endian, in this order):</text>
+  <rect x="190" y="490" width="600" height="96" rx="5" fill="#f5f9fd" stroke="#9db8d9"/>
+  <text x="200" y="508" class="m">float bbox_min[3]; float bbox_max[3]; int bbox_dim; float grid_transform;</text>
+  <text x="200" y="526" class="m">int particle_type; int block_name_id; int extracted_type; int dense_type;</text>
+  <text x="200" y="544" class="m">int dense_norm; float object_size; float particle_radius_multiplier;</text>
+  <text x="200" y="562" class="m">float filter_min; float filter_max; int frame; int anim_type;</text>
+  <text x="200" y="580" class="m">int anim_task_counter</text>
+  <line x1="840" y1="500" x2="1144" y2="500" class="mpi" marker-end="url(#arrP)"/>
+  <text x="866" y="516" class="s">MPI_Bcast of all 16 fields, then the same</text>
+  <text x="866" y="530" class="s">range/enum validation on every rank</text>
+  <rect x="832" y="540" width="16" height="130" class="act"/>
+  <rect x="1142" y="540" width="16" height="104" class="act"/>
+  <text x="866" y="560" class="s">create_grid → convert_to_grid</text>
+  <text x="866" y="576" class="s">→ find_minmax_value (MPI_Allreduce)</text>
+  <line x1="1144" y1="630" x2="848" y2="630" class="mpi" marker-end="url(#arrP)"/>
+  <text x="900" y="622" class="s">reduction(): MPI_Reduce / tree merge</text>
+  <text x="866" y="660" class="s">finalize_grid() on rank 0</text>
+  <line x1="834" y1="690" x2="176" y2="690" class="rep" marker-end="url(#arrG)"/>
+  <text x="200" y="684" class="m">int file_type; size_t size (8 B); byte data[size];</text>
+  <text x="200" y="708" class="m">float min, max, min_reduced, max_reduced; int frames</text>
+  <text x="200" y="726" class="s">file_type: 0 none, 1 OpenVDB, 2 NanoVDB, 3 path (AllPath animation), 4 raw particles, 5 CUB;</text>
+  <text x="200" y="742" class="s">frames = 1, or P for per-rank animation frames</text>
+  <line x1="170" y1="774" x2="834" y2="774" class="req" marker-end="url(#arr)"/>
+  <text x="300" y="768" class="m">int ack</text>
+  <text x="200" y="798" class="s">BSPACE writes the bytes to its temp dir and imports them (NanoVDB via nano2vdb; raw particles as point cloud / Geometry Nodes)</text>
+
+  <!-- Exit -->
+  <text x="20" y="834" class="phase">4</text>
+  <text x="40" y="834" class="phase">Exit</text>
+  <line x1="170" y1="840" x2="834" y2="840" class="req" marker-end="url(#arr)"/>
+  <text x="300" y="833" class="m">int −1   (or a socket error on rank 0)</text>
+  <line x1="840" y1="850" x2="1144" y2="850" class="mpi" marker-end="url(#arrP)"/>
+  <text x="866" y="872" class="s">all ranks leave the request loop; rank 0 closes the</text>
+  <text x="866" y="888" class="s">socket and waits for the next connection</text>
+
+  <!-- remote mode note -->
+  <rect x="20" y="910" width="1260" height="160" rx="10" fill="#fff8f1" stroke="#c0631a"/>
+  <text x="36" y="934" class="h">Remote mode</text>
+  <text x="36" y="956" class="t">BSPACE connects to the --space-port of cyclesphi_space instead of the converter. cyclesphi_space passes the requests on to space_converter</text>
+  <text x="36" y="974" class="t">(--space-server, --space-server-port = the converter's --port) and keeps the returned grid: it replaces the volume named by CYCLES_VOLUME_GEOM /</text>
+  <text x="36" y="992" class="t">CYCLES_VOLUME_ATTR in its XML scene and uses it from the next render request. Blender shows the extracted region as BSPACE_INTERACTIVE_BBOX.</text>
+  <line x1="60" y1="1030" x2="360" y2="1030" class="ren" marker-end="url(#arrO)"/>
+  <text x="60" y="1022" class="s">BRaaS-HPC RenderEngine add-on → cyclesphi_space --port</text>
+  <text x="380" y="1034" class="t">camera / view parameters</text>
+  <line x1="360" y1="1052" x2="60" y2="1052" class="ren" marker-end="url(#arrO)"/>
+  <text x="380" y="1056" class="t">rendered images, shown in the Blender viewport (protocol of the braas-hpc-renderengine library, not part of this repository)</text>
+</svg>

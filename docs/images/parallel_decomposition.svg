@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="820" viewBox="0 0 1300 820" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b3fa0"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: bold; fill: #222; }
+      .h { font-size: 15px; font-weight: bold; fill: #222; }
+      .t { font-size: 12.5px; fill: #222; }
+      .tb { font-size: 12.5px; font-weight: bold; fill: #222; }
+      .s { font-size: 11.5px; fill: #555; }
+      .rank { fill: #e8f0fa; stroke: #1f5fa8; stroke-width: 1.6; }
+      .rank0 { fill: #d3e4f7; stroke: #1f5fa8; stroke-width: 2.4; }
+      .cpu { fill: #ffffff; stroke: #888; }
+      .gpu { fill: #e9f5e6; stroke: #3b7d2c; }
+      .grid { fill: #fdf1e2; stroke: #c0631a; }
+      .panel { fill: #fafafa; stroke: #bbb; }
+      .node { fill: #d3e4f7; stroke: #1f5fa8; stroke-width: 1.4; }
+      .ln { stroke: #333; stroke-width: 1.6; fill: none; }
+      .lp { stroke: #6b3fa0; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1300" height="820" fill="#ffffff"/>
+  <text x="650" y="34" text-anchor="middle" class="title">Parallel decomposition: MPI ranks × (OpenMP threads | one GPU)</text>
+
+  <!-- input bar -->
+  <rect x="60" y="58" width="1180" height="44" rx="6" fill="#f3f3f3" stroke="#777"/>
+  <text x="650" y="86" text-anchor="middle" class="tb">Simulation output: particles, cells or AMR blocks (one snapshot, or one snapshot per frame in animation mode)</text>
+  <line x1="355" y1="58" x2="355" y2="102" stroke="#777" stroke-dasharray="4 3"/>
+  <line x1="650" y1="58" x2="650" y2="102" stroke="#777" stroke-dasharray="4 3"/>
+  <line x1="945" y1="58" x2="945" y2="102" stroke="#777" stroke-dasharray="4 3"/>
+  <line x1="190" y1="102" x2="190" y2="128" class="ln" marker-end="url(#arr)"/>
+  <line x1="490" y1="102" x2="490" y2="128" class="ln" marker-end="url(#arr)"/>
+  <line x1="790" y1="102" x2="790" y2="128" class="ln" marker-end="url(#arr)"/>
+  <line x1="1090" y1="102" x2="1090" y2="128" class="ln" marker-end="url(#arr)"/>
+
+  <!-- rank boxes -->
+  <g>
+    <rect x="60" y="130" width="260" height="250" rx="8" class="rank0"/>
+    <text x="190" y="152" text-anchor="middle" class="h">rank 0</text>
+    <text x="190" y="170" text-anchor="middle" class="s">TCP endpoint, owner of the result</text>
+    <rect x="72" y="180" width="236" height="44" rx="5" class="cpu"/>
+    <text x="82" y="198" class="tb">reader partition</text>
+    <text x="82" y="215" class="s">≈ N / P particles, files or blocks</text>
+    <rect x="72" y="232" width="236" height="80" rx="5" class="gpu"/>
+    <text x="82" y="250" class="tb">compute (one of)</text>
+    <text x="82" y="268" class="t">CPU: T OpenMP threads,</text>
+    <text x="82" y="284" class="t">omp atomic on the grid, or</text>
+    <text x="82" y="300" class="t">GPU: CUDA/HIP kernels, atomicAdd</text>
+    <rect x="72" y="320" width="236" height="48" rx="5" class="grid"/>
+    <text x="82" y="338" class="tb">local grid</text>
+    <text x="82" y="356" class="s">dense window or sparse voxel set</text>
+  </g>
+  <g>
+    <rect x="360" y="130" width="260" height="250" rx="8" class="rank"/>
+    <text x="490" y="152" text-anchor="middle" class="h">rank 1</text>
+    <text x="490" y="170" text-anchor="middle" class="s">same request (MPI_Bcast from rank 0)</text>
+    <rect x="372" y="180" width="236" height="44" rx="5" class="cpu"/>
+    <text x="382" y="198" class="tb">reader partition</text>
+    <rect x="372" y="232" width="236" height="80" rx="5" class="gpu"/>
+    <text x="382" y="250" class="tb">compute</text>
+    <text x="382" y="268" class="t">identical kernels to rank 0</text>
+    <rect x="372" y="320" width="236" height="48" rx="5" class="grid"/>
+    <text x="382" y="338" class="tb">local grid</text>
+  </g>
+  <g>
+    <rect x="660" y="130" width="260" height="250" rx="8" class="rank"/>
+    <text x="790" y="152" text-anchor="middle" class="h">rank 2</text>
+    <rect x="672" y="180" width="236" height="44" rx="5" class="cpu"/>
+    <text x="682" y="198" class="tb">reader partition</text>
+    <rect x="672" y="232" width="236" height="80" rx="5" class="gpu"/>
+    <text x="682" y="250" class="tb">compute</text>
+    <rect x="672" y="320" width="236" height="48" rx="5" class="grid"/>
+    <text x="682" y="338" class="tb">local grid</text>
+  </g>
+  <g>
+    <rect x="960" y="130" width="280" height="250" rx="8" class="rank"/>
+    <text x="1100" y="152" text-anchor="middle" class="h">rank P−1</text>
+    <rect x="972" y="180" width="256" height="44" rx="5" class="cpu"/>
+    <text x="982" y="198" class="tb">reader partition</text>
+    <text x="982" y="215" class="s">split rule is reader-specific</text>
+    <rect x="972" y="232" width="256" height="80" rx="5" class="gpu"/>
+    <text x="982" y="250" class="tb">compute</text>
+    <text x="982" y="268" class="s">GPU binding: one rank per GPU / GCD</text>
+    <text x="982" y="284" class="s">(scripts: karolina/gpu.sh, lumi/gpu.sh,</text>
+    <text x="982" y="300" class="s">polaris/gpu_bind_polaris.sh)</text>
+    <rect x="972" y="320" width="256" height="48" rx="5" class="grid"/>
+    <text x="982" y="338" class="tb">local grid</text>
+  </g>
+  <text x="650" y="404" text-anchor="middle" class="s">Collectives before conversion: global bbox (MPI_Allreduce min/max); after conversion: value min/max and particle count (MPI_Allreduce). Optional k-NN radius: point clouds cycle through all ranks.</text>
+
+  <!-- ================= dense reduction ================= -->
+  <rect x="20" y="425" width="400" height="380" rx="10" class="panel"/>
+  <text x="220" y="450" text-anchor="middle" class="h">Dense grids: MPI_Reduce (SUM)</text>
+  <rect x="155" y="480" width="90" height="40" rx="6" class="node"/><text x="200" y="505" text-anchor="middle" class="tb">rank 0</text>
+  <rect x="40" y="610" width="80" height="40" rx="6" class="node"/><text x="80" y="635" text-anchor="middle" class="t">rank 1</text>
+  <rect x="160" y="610" width="80" height="40" rx="6" class="node"/><text x="200" y="635" text-anchor="middle" class="t">rank 2</text>
+  <rect x="280" y="610" width="80" height="40" rx="6" class="node"/><text x="320" y="635" text-anchor="middle" class="t">rank P−1</text>
+  <line x1="80" y1="610" x2="180" y2="522" class="lp" marker-end="url(#arrP)"/>
+  <line x1="200" y1="610" x2="200" y2="522" class="lp" marker-end="url(#arrP)"/>
+  <line x1="320" y1="610" x2="220" y2="522" class="lp" marker-end="url(#arrP)"/>
+  <text x="36" y="690" class="t">• value buffer, plus the weight buffer for</text>
+  <text x="48" y="708" class="t">--dense-norm 1/2 (all ranks take part)</text>
+  <text x="36" y="728" class="t">• chunks of at most 2·10⁹ floats</text>
+  <text x="36" y="748" class="t">• device pointers with WITH_CUDA_AWARE_MPI /</text>
+  <text x="48" y="766" class="t">WITH_HIP_AWARE_MPI, else host staging</text>
+  <text x="36" y="786" class="t">• result is order-dependent only in float rounding</text>
+
+  <!-- ================= sparse tree ================= -->
+  <rect x="440" y="425" width="420" height="380" rx="10" class="panel"/>
+  <text x="650" y="450" text-anchor="middle" class="h">Sparse grids and raw particles: binary tree</text>
+  <text x="460" y="478" class="s">step 1 (distance 1)</text>
+  <rect x="470" y="488" width="70" height="34" rx="6" class="node"/><text x="505" y="510" text-anchor="middle" class="t">0</text>
+  <rect x="560" y="488" width="70" height="34" rx="6" class="node"/><text x="595" y="510" text-anchor="middle" class="t">1</text>
+  <rect x="660" y="488" width="70" height="34" rx="6" class="node"/><text x="695" y="510" text-anchor="middle" class="t">2</text>
+  <rect x="750" y="488" width="70" height="34" rx="6" class="node"/><text x="785" y="510" text-anchor="middle" class="t">3</text>
+  <line x1="560" y1="505" x2="542" y2="505" class="lp" marker-end="url(#arrP)"/>
+  <line x1="750" y1="505" x2="732" y2="505" class="lp" marker-end="url(#arrP)"/>
+  <text x="460" y="560" class="s">step 2 (distance 2)</text>
+  <rect x="470" y="570" width="70" height="34" rx="6" class="node"/><text x="505" y="592" text-anchor="middle" class="t">0</text>
+  <rect x="660" y="570" width="70" height="34" rx="6" class="node"/><text x="695" y="592" text-anchor="middle" class="t">2</text>
+  <line x1="660" y1="587" x2="542" y2="587" class="lp" marker-end="url(#arrP)"/>
+  <text x="460" y="640" class="s">result</text>
+  <rect x="470" y="650" width="70" height="34" rx="6" class="node"/><text x="505" y="672" text-anchor="middle" class="tb">0</text>
+  <text x="560" y="672" class="t">merged grid on rank 0</text>
+  <text x="456" y="712" class="t">• sender: serialize() → size + bytes (MPI, chunked)</text>
+  <text x="456" y="732" class="t">• receiver: merge_grid(): values of equal voxels</text>
+  <text x="468" y="750" class="t">are summed, raw fields appended by name</text>
+  <text x="456" y="770" class="t">• ⌈log₂ P⌉ steps; works for any P</text>
+  <text x="456" y="790" class="t">• CUB manager: device-to-device with GPU-aware MPI</text>
+
+  <!-- ================= animation ================= -->
+  <rect x="880" y="425" width="400" height="380" rx="10" class="panel"/>
+  <text x="1080" y="450" text-anchor="middle" class="h">Animation (--anim START END STEP)</text>
+  <rect x="900" y="475" width="360" height="40" rx="6" class="node"/>
+  <text x="1080" y="500" text-anchor="middle" class="t">rank r reads frame START + STEP·r ({} in the file name)</text>
+  <rect x="900" y="525" width="360" height="40" rx="6" class="node"/>
+  <text x="1080" y="550" text-anchor="middle" class="t">the reader runs as a single-rank reader for that frame</text>
+  <text x="900" y="595" class="tb">AllPath: every frame as a file</text>
+  <text x="900" y="615" class="t">every rank writes its own frame file; rank 0 returns</text>
+  <text x="900" y="633" class="t">the path and frame count (= P) to Blender, which</text>
+  <text x="900" y="651" class="t">imports a volume sequence</text>
+  <text x="900" y="681" class="tb">AllMerge (--anim-merge)</text>
+  <text x="900" y="701" class="t">sparse / raw-particle results of all frames are</text>
+  <text x="900" y="719" class="t">merged by the binary tree into one result</text>
+  <text x="900" y="749" class="tb">FrameExtract (one frame on request)</text>
+  <text x="900" y="769" class="t">only particles of the requested frame pass</text>
+  <text x="900" y="787" class="t">process_particle(); one result is sent back</text>
+</svg>

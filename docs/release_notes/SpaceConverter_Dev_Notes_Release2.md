@@ -2,12 +2,12 @@
 
 ## Comparison Basis
 
-| Reference | Commit |
+| Reference | Branch |
 |---|---|
-| Release1 baseline | `b19c7a7` (historical `main` reference) |
-| Development reference (Release2) | `dev2` at `ad55dea` |
+| Release1 baseline | historical `main` reference |
+| Development reference (Release2) | `dev2` |
 
-Updated on October 21, 2026. This comparison covers 107 commits after the Release1 baseline, including 21 commits after the previous development reference, `1081ec2`. Branch tips may move; the commit IDs above define the scope of these notes.
+Updated on October 21, 2026. This comparison covers 107 commits after the Release1 baseline, including 21 commits after the previous development reference.
 
 ## Release2 Overview
 
@@ -858,8 +858,8 @@ OpenVDB and TBB link selection now uses configuration-aware generator expression
 - VTK dependency discovery was added; manually supplied `VTK_LIBRARIES` and `VTK_INCLUDE_DIRS` can be used when a standalone VTK package configuration is unavailable.
 - HDF5 dependency use is now tied to iPIC3D and FIL support.
 - HACC controls GenericIO/Blosc integration.
-- OpenVDB was advanced from submodule commit `f564d35` to `84fc1e6`, bringing newer OpenVDB/NanoVDB APIs and fixes.
-- `submodules/braas-hpc-renderengine` was added at commit `260a7f0`.
+- The OpenVDB submodule was advanced to a newer revision, bringing newer OpenVDB/NanoVDB APIs and fixes.
+- `submodules/braas-hpc-renderengine` was added.
 
 ### 12.5 CTest registration
 
@@ -1070,7 +1070,7 @@ Before promoting the development branch:
 
 ### 18.1 Automated workflows and recorded results
 
-See [the smoke-test guide](../tests/README.md), the GPU test driver `tests/run_gpu_tests.sh`, and [the code-analysis implementation record](SpaceConverter_Code_Analysis_2026-08.md). The smoke driver provides deterministic reader fixtures, argument checks, MPI rank comparisons, cache/streaming comparisons, TCP checks, bbox checks, and normalization-deadlock coverage. The GPU driver covers CPU/GPU agreement, sorting, neighbor search where available, CUB, raw export fallback, and device-buffer communication.
+See [the smoke-test guide](../../tests/README.md) and the GPU test driver `tests/run_gpu_tests.sh`. The smoke driver provides deterministic reader fixtures, argument checks, MPI rank comparisons, cache/streaming comparisons, TCP checks, bbox checks, and normalization-deadlock coverage. The GPU driver covers CPU/GPU agreement, sorting, neighbor search where available, CUB, raw export fallback, and device-buffer communication.
 
 Run from a suitable compute-node allocation with the intended executable:
 
@@ -1092,11 +1092,11 @@ The repository records the following earlier validation results; these are not n
 | LUMI-C CPU build including FIL, September 29, 2026 | 32 passed, 0 failed |
 | Barbora CPU build including FIL and FIL_GRACE, October 6, 2026 | 44 passed, 0 failed |
 
-Coverage differs between configurations and revisions; the recorded totals do not establish full validation of every option added through `8783323`.
+Coverage differs between configurations and revisions; the recorded totals do not establish full validation of every option added in Release2.
 
 ## 19. Commit Themes
 
-The 105 commits from `b19c7a7` through `8783323` fall into these broad groups:
+The 105 commits after the Release1 baseline fall into these broad groups:
 
 - initial cleanup and removal of obsolete CSV/generic-HDF5 paths;
 - CMake, Zlib, OpenVDB, and package-link fixes;

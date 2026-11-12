@@ -1,8 +1,8 @@
 # space-converter smoke tests
 
-Small end-to-end tests against a deterministic synthetic dataset. They map to
-the test plan in `docs/SpaceConverter_Code_Analysis_2026-08.md` §11.4 and act as
-regression tests for the bug fixes described there (§2, §7).
+Small end-to-end tests against a deterministic synthetic dataset. They implement
+the smoke-test plan of the August 2026 code review and act as
+regression tests for its bug fixes.
 
 ## What is here
 

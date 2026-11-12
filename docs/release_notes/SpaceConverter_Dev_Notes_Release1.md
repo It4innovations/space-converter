@@ -172,7 +172,7 @@ Propagate feature macros (`WITH_OPENMP`, `WITH_MPI`, `WITH_OPENVDB`, `WITH_NANOV
 - GenericIO and Blosc for GenericIO builds
 - Blender 4.2 or newer with Python, NumPy, `bpy`, `gpu`, and `mathutils`
 
-The `.gitmodules` file shall point to the Academy Software Foundation OpenVDB repository, jlblancoc/nanoflann, jar091/cudaKDTree, and Blosc/c-blosc.
+The `.gitmodules` file shall point to the Academy Software Foundation OpenVDB repository, jlblancoc/nanoflann, a cudaKDTree fork, and Blosc/c-blosc.
 
 ## 5. Core Data Model
 

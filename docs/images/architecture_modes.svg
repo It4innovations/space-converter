@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0631a"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: bold; fill: #222; }
+      .mode { font-size: 17px; font-weight: bold; fill: #222; }
+      .zone { font-size: 13px; font-weight: bold; fill: #555; }
+      .box { fill: #ffffff; stroke: #444; stroke-width: 1.4; }
+      .sc { fill: #dbe9f8; stroke: #1f5fa8; stroke-width: 1.6; }
+      .bl { fill: #e6f4e2; stroke: #3b7d2c; stroke-width: 1.6; }
+      .cy { fill: #fdebd9; stroke: #c0631a; stroke-width: 1.6; }
+      .t { font-size: 14px; fill: #222; }
+      .tb { font-size: 14px; font-weight: bold; fill: #222; }
+      .s { font-size: 12px; fill: #444; }
+      .lbl { font-size: 12px; fill: #1f5fa8; }
+      .lblo { font-size: 12px; fill: #c0631a; }
+      .ln { stroke: #333; stroke-width: 1.6; fill: none; }
+      .lnB { stroke: #1f5fa8; stroke-width: 2; fill: none; }
+      .lnO { stroke: #c0631a; stroke-width: 2; fill: none; stroke-dasharray: 7 4; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1200" height="860" fill="#ffffff"/>
+  <text x="600" y="34" text-anchor="middle" class="title">Space Converter v2 – operating modes</text>
+
+  <!-- ===================== Batch mode ===================== -->
+  <rect x="20" y="55" width="1160" height="190" rx="10" fill="#fafafa" stroke="#bbb"/>
+  <text x="36" y="80" class="mode">A. Batch mode  (--export-data TYPE BLOCK, or --info)</text>
+  <rect x="36" y="92" width="760" height="140" rx="8" fill="#eef4fb" stroke="#9db8d9" stroke-dasharray="4 3"/>
+  <text x="48" y="110" class="zone">HPC cluster / workstation</text>
+
+  <rect x="50" y="122" width="190" height="96" rx="6" class="box"/>
+  <text x="145" y="148" text-anchor="middle" class="tb">Simulation output</text>
+  <text x="145" y="168" text-anchor="middle" class="s">snapshot files / directories</text>
+  <text x="145" y="186" text-anchor="middle" class="s">(particles, grid or AMR cells)</text>
+  <text x="145" y="204" text-anchor="middle" class="s">12 supported data types</text>
+
+  <rect x="290" y="122" width="230" height="96" rx="6" class="sc"/>
+  <text x="405" y="148" text-anchor="middle" class="tb">space_converter</text>
+  <text x="405" y="168" text-anchor="middle" class="s">P MPI ranks × OpenMP threads</text>
+  <text x="405" y="186" text-anchor="middle" class="s">optional GPU per rank (CUDA / HIP)</text>
+  <text x="405" y="204" text-anchor="middle" class="s">one extraction, then exit</text>
+
+  <rect x="570" y="122" width="210" height="96" rx="6" class="box"/>
+  <text x="675" y="146" text-anchor="middle" class="tb">Output files</text>
+  <text x="675" y="166" text-anchor="middle" class="s">.vdb (OpenVDB) · .nvdb (NanoVDB)</text>
+  <text x="675" y="184" text-anchor="middle" class="s">.cub · dense .raw / .vti</text>
+  <text x="675" y="202" text-anchor="middle" class="s">particles .raw / VDB points / .vtp</text>
+
+  <rect x="850" y="122" width="310" height="96" rx="6" class="bl"/>
+  <text x="1005" y="148" text-anchor="middle" class="tb">Any consumer</text>
+  <text x="1005" y="168" text-anchor="middle" class="s">Blender / Cycles (volume import),</text>
+  <text x="1005" y="186" text-anchor="middle" class="s">ParaView (VTI/VTP), own tools,</text>
+  <text x="1005" y="204" text-anchor="middle" class="s">vdb2png / vdb2histo / vdb_merge</text>
+
+  <line x1="240" y1="170" x2="288" y2="170" class="ln" marker-end="url(#arr)"/>
+  <line x1="520" y1="170" x2="568" y2="170" class="ln" marker-end="url(#arr)"/>
+  <line x1="780" y1="170" x2="848" y2="170" class="ln" marker-end="url(#arr)"/>
+  <text x="814" y="160" text-anchor="middle" class="s">copy</text>
+
+  <!-- ===================== Local mode ===================== -->
+  <rect x="20" y="260" width="1160" height="250" rx="10" fill="#fafafa" stroke="#bbb"/>
+  <text x="36" y="285" class="mode">B. Local mode  (server: no --export/--info; volume is rendered on the user's PC)</text>
+  <rect x="36" y="297" width="560" height="200" rx="8" fill="#eef4fb" stroke="#9db8d9" stroke-dasharray="4 3"/>
+  <text x="48" y="315" class="zone">HPC cluster</text>
+  <rect x="740" y="297" width="425" height="200" rx="8" fill="#f1f8ee" stroke="#a8cf9c" stroke-dasharray="4 3"/>
+  <text x="752" y="315" class="zone">User's PC</text>
+
+  <rect x="50" y="340" width="190" height="96" rx="6" class="box"/>
+  <text x="145" y="366" text-anchor="middle" class="tb">Simulation output</text>
+  <text x="145" y="386" text-anchor="middle" class="s">loaded once, kept in</text>
+  <text x="145" y="404" text-anchor="middle" class="s">memory (particle cache)</text>
+
+  <rect x="290" y="330" width="290" height="140" rx="6" class="sc"/>
+  <text x="435" y="356" text-anchor="middle" class="tb">space_converter (TCP server)</text>
+  <text x="435" y="377" text-anchor="middle" class="s">rank 0 listens on --port (default 5000)</text>
+  <text x="435" y="395" text-anchor="middle" class="s">request broadcast to all ranks (MPI)</text>
+  <text x="435" y="413" text-anchor="middle" class="s">voxelize → reduce → serialize</text>
+  <text x="435" y="431" text-anchor="middle" class="s">answers any number of requests</text>
+  <text x="435" y="449" text-anchor="middle" class="s">until killed</text>
+
+  <rect x="760" y="330" width="390" height="140" rx="6" class="bl"/>
+  <text x="955" y="356" text-anchor="middle" class="tb">Blender ≥ 5.0 + BSPACE add-on 2.0.1</text>
+  <text x="955" y="377" text-anchor="middle" class="s">choose type/block, region (BBOX), grid,</text>
+  <text x="955" y="395" text-anchor="middle" class="s">kernel, normalisation, filters, animation</text>
+  <text x="955" y="413" text-anchor="middle" class="s">imports OpenVDB / NanoVDB / path / particles</text>
+  <text x="955" y="431" text-anchor="middle" class="s">builds volume shader + legend</text>
+  <text x="955" y="449" text-anchor="middle" class="s">renders with EEVEE or Cycles locally</text>
+
+  <line x1="240" y1="388" x2="288" y2="388" class="ln" marker-end="url(#arr)"/>
+  <path d="M760,375 L582,375" class="lnB" marker-end="url(#arrB)"/>
+  <text x="671" y="366" text-anchor="middle" class="lbl">Info / BBOX / Data requests</text>
+  <path d="M582,425 L760,425" class="lnB" marker-end="url(#arrB)"/>
+  <text x="671" y="417" text-anchor="middle" class="lbl">grid bytes + min/max + frames</text>
+  <text x="671" y="447" text-anchor="middle" class="s">one TCP connection</text>
+  <text x="671" y="463" text-anchor="middle" class="s">(typically via SSH tunnel)</text>
+
+  <!-- ===================== Remote mode ===================== -->
+  <rect x="20" y="525" width="1160" height="320" rx="10" fill="#fafafa" stroke="#bbb"/>
+  <text x="36" y="550" class="mode">C. Remote mode  (volume stays on the cluster; only rendered images reach the PC)</text>
+  <rect x="36" y="562" width="690" height="270" rx="8" fill="#eef4fb" stroke="#9db8d9" stroke-dasharray="4 3"/>
+  <text x="48" y="580" class="zone">HPC cluster(s)</text>
+  <rect x="800" y="562" width="365" height="270" rx="8" fill="#f1f8ee" stroke="#a8cf9c" stroke-dasharray="4 3"/>
+  <text x="812" y="580" class="zone">User's PC (Blender)</text>
+
+  <rect x="50" y="600" width="170" height="80" rx="6" class="box"/>
+  <text x="135" y="628" text-anchor="middle" class="tb">Simulation output</text>
+  <text x="135" y="648" text-anchor="middle" class="s">read in parallel</text>
+  <text x="135" y="666" text-anchor="middle" class="s">by the MPI ranks</text>
+
+  <rect x="245" y="595" width="195" height="90" rx="6" class="sc"/>
+  <text x="342" y="621" text-anchor="middle" class="tb">space_converter</text>
+  <text x="342" y="641" text-anchor="middle" class="s">TCP server, --port (e.g. 7000)</text>
+  <text x="342" y="659" text-anchor="middle" class="s">same protocol as local mode</text>
+  <text x="342" y="677" text-anchor="middle" class="s">OpenVDB or --nanovdb</text>
+
+  <rect x="490" y="595" width="230" height="210" rx="6" class="cy"/>
+  <text x="605" y="621" text-anchor="middle" class="tb">cyclesphi_space</text>
+  <text x="605" y="641" text-anchor="middle" class="s" font-size="11.5">CyclesPhi render server built</text>
+  <text x="605" y="659" text-anchor="middle" class="s" font-size="11.5">with -DWITH_SPACE_CONVERTER=ON</text>
+  <text x="605" y="681" text-anchor="middle" class="s" font-size="11.5">relays BSPACE requests to</text>
+  <text x="605" y="699" text-anchor="middle" class="s" font-size="11.5">space_converter, receives the grid,</text>
+  <text x="605" y="717" text-anchor="middle" class="s" font-size="11.5">replaces CYCLES_VOLUME_GEOM /</text>
+  <text x="605" y="735" text-anchor="middle" class="s" font-size="11.5">CYCLES_VOLUME_ATTR in the XML</text>
+  <text x="605" y="753" text-anchor="middle" class="s" font-size="11.5">scene and renders it (Cycles)</text>
+  <text x="605" y="785" text-anchor="middle" class="s" font-size="11.5">separate repository</text>
+
+  <rect x="820" y="600" width="330" height="80" rx="6" class="bl"/>
+  <text x="985" y="626" text-anchor="middle" class="tb">BSPACE add-on</text>
+  <text x="985" y="646" text-anchor="middle" class="s">same panel as local mode; shows the</text>
+  <text x="985" y="664" text-anchor="middle" class="s">region as BSPACE_INTERACTIVE_BBOX</text>
+
+  <rect x="820" y="715" width="330" height="90" rx="6" class="bl"/>
+  <text x="985" y="741" text-anchor="middle" class="tb">BRaaS-HPC RenderEngine add-on</text>
+  <text x="985" y="761" text-anchor="middle" class="s">render engine "BRaaS-HPC" in Blender;</text>
+  <text x="985" y="779" text-anchor="middle" class="s">sends the camera, displays the frames</text>
+  <text x="985" y="797" text-anchor="middle" class="s">in the viewport (separate repository)</text>
+
+  <line x1="220" y1="640" x2="243" y2="640" class="ln" marker-end="url(#arr)"/>
+  <!-- BSPACE -> cyclesphi -->
+  <path d="M820,628 L722,628" class="lnB" marker-end="url(#arrB)"/>
+  <text x="766" y="620" text-anchor="middle" class="lbl">requests</text>
+  <text x="766" y="645" text-anchor="middle" class="s">--space-port</text>
+  <!-- cyclesphi <-> converter -->
+  <path d="M490,620 L442,620" class="lnB" marker-end="url(#arrB)"/>
+  <path d="M442,662 L488,662" class="lnB" marker-end="url(#arrB)"/>
+  <text x="342" y="708" text-anchor="middle" class="lbl">TCP from cyclesphi_space:</text>
+  <text x="342" y="724" text-anchor="middle" class="lbl">--space-server, --space-server-port</text>
+  <!-- BRaaS <-> cyclesphi -->
+  <path d="M820,745 L722,745" class="lnO" marker-end="url(#arrO)"/>
+  <text x="766" y="737" text-anchor="middle" class="lblo">camera</text>
+  <path d="M722,778 L820,778" class="lnO" marker-end="url(#arrO)"/>
+  <text x="766" y="796" text-anchor="middle" class="lblo">images</text>
+  <text x="766" y="815" text-anchor="middle" class="s">--port</text>
+</svg>

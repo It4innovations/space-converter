@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="2070" viewBox="0 0 510 2070" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="510" height="2070" fill="#ffffff" fill-opacity="0"/>
+<rect width="466" height="2070" fill="#303030"/>
+<rect x="440" y="0" width="26" height="2070" fill="#2b2b2b"/>
+<rect x="443" y="6" width="20" height="50" rx="3" fill="#3a3a3a"/>
+<text x="457.0" y="31.0" font-size="12" fill="#9a9a9a" text-anchor="middle" transform="rotate(90 457.0 31.0)">Item</text>
+<rect x="443" y="60" width="20" height="46" rx="3" fill="#3a3a3a"/>
+<text x="457.0" y="83.0" font-size="12" fill="#9a9a9a" text-anchor="middle" transform="rotate(90 457.0 83.0)">Tool</text>
+<rect x="443" y="110" width="20" height="46" rx="3" fill="#3a3a3a"/>
+<text x="457.0" y="133.0" font-size="12" fill="#9a9a9a" text-anchor="middle" transform="rotate(90 457.0 133.0)">View</text>
+<rect x="443" y="160" width="20" height="74" rx="3" fill="#545454"/>
+<text x="457.0" y="197.0" font-size="12" fill="#e6e6e6" text-anchor="middle" transform="rotate(90 457.0 197.0)">BSPACE</text>
+<rect x="0" y="0" width="440" height="30" rx="0" fill="#3a3a3a"/>
+<text x="10" y="20" font-size="14" fill="#e6e6e6" text-anchor="start" font-weight="bold">▾  BSPACE</text>
+<rect x="4" y="40" width="432" height="26" rx="3" fill="#3a3a3a"/>
+<text x="14" y="57" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="bold">▾  Local Settings</text>
+<circle cx="488" cy="53.0" r="11" fill="#4772b3"/>
+<text x="488" y="57.5" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">1</text>
+<line x1="468" y1="53.0" x2="477" y2="53.0" stroke="#4772b3" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="10" y="89" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Temp:</text>
+<rect x="140" y="74" width="262" height="22" rx="4" fill="#1d1d1d"/>
+<text x="148" y="90" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">/tmp/bspace/</text>
+<rect x="406" y="74" width="24" height="22" rx="4" fill="#565656"/>
+<text x="418" y="90" font-size="13" fill="#9a9a9a" text-anchor="middle" font-weight="normal">▤</text>
+<rect x="4" y="106" width="432" height="26" rx="3" fill="#3a3a3a"/>
+<text x="14" y="123" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="bold">▾  Remote Settings</text>
+<circle cx="488" cy="119.0" r="11" fill="#4772b3"/>
+<text x="488" y="123.5" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">2</text>
+<line x1="468" y1="119.0" x2="477" y2="119.0" stroke="#4772b3" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="10" y="155" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Server:</text>
+<rect x="140" y="140" width="290" height="22" rx="4" fill="#1d1d1d"/>
+<text x="148" y="156" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">localhost</text>
+<rect x="10" y="168" width="420" height="22" rx="4" fill="#545454"/>
+<text x="20" y="184" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Port</text>
+<text x="420" y="184" font-size="13" fill="#e6e6e6" text-anchor="end" font-weight="normal">5000</text>
+<rect x="4" y="200" width="432" height="26" rx="3" fill="#3a3a3a"/>
+<text x="14" y="217" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="bold">▾  Environment</text>
+<circle cx="488" cy="213.0" r="11" fill="#4772b3"/>
+<text x="488" y="217.5" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">3</text>
+<line x1="468" y1="213.0" x2="477" y2="213.0" stroke="#4772b3" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="10" y="234" width="420" height="22" rx="4" fill="#565656"/>
+<text x="220.0" y="250" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="normal">Set World Environment</text>
+<rect x="4" y="266" width="432" height="26" rx="3" fill="#3a3a3a"/>
+<text x="14" y="283" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="bold">▾  Geometry</text>
+<circle cx="488" cy="279.0" r="11" fill="#4772b3"/>
+<text x="488" y="283.5" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">4</text>
+<line x1="468" y1="279.0" x2="477" y2="279.0" stroke="#4772b3" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="10" y="298" width="420" height="120" rx="5" fill="#353535" stroke="#474747"/>
+<text x="18" y="321" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Geometry</text>
+<rect x="18" y="332" width="404" height="22" rx="4" fill="#545454"/>
+<text x="28" y="348" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">BBOX Size</text>
+<text x="412" y="348" font-size="13" fill="#e6e6e6" text-anchor="end" font-weight="normal">1000.00</text>
+<rect x="18" y="360" width="404" height="22" rx="4" fill="#545454"/>
+<text x="28" y="376" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Grid Dim</text>
+<text x="412" y="376" font-size="13" fill="#e6e6e6" text-anchor="end" font-weight="normal">100</text>
+<rect x="18" y="388" width="404" height="22" rx="4" fill="#565656"/>
+<text x="220.0" y="404" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="normal">Create BBOX</text>
+<rect x="4" y="430" width="432" height="26" rx="3" fill="#3a3a3a"/>
+<text x="14" y="447" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="bold">▾  Connection</text>
+<circle cx="488" cy="443.0" r="11" fill="#4772b3"/>
+<text x="488" y="447.5" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">5</text>
+<line x1="468" y1="443.0" x2="477" y2="443.0" stroke="#4772b3" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="10" y="464" width="420" height="22" rx="4" fill="#565656"/>
+<text x="220.0" y="480" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="normal">Connect   (Disconnect when connected)</text>
+<rect x="4" y="496" width="432" height="26" rx="3" fill="#3a3a3a"/>
+<text x="14" y="513" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="bold">▾  Extract</text>
+<circle cx="488" cy="509.0" r="11" fill="#4772b3"/>
+<text x="488" y="513.5" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">6</text>
+<line x1="468" y1="509.0" x2="477" y2="509.0" stroke="#4772b3" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="10" y="528" width="420" height="788" rx="5" fill="#353535" stroke="#474747"/>
+<text x="18" y="551" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Extract</text>
+<rect x="18" y="560" width="404" height="144" rx="4" fill="#262626" stroke="#474747"/>
+<text x="30" y="581" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal">Gas - Coordinates</text>
+<text x="30" y="603" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal">Gas - Velocities</text>
+<text x="30" y="625" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal">Gas - Masses</text>
+<rect x="22" y="632" width="384" height="20" rx="3" fill="#334d80"/>
+<text x="30" y="647" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal">Gas - Density</text>
+<text x="30" y="669" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal">Gas - Temperature</text>
+<text x="30" y="691" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal">Stars - Masses</text>
+<rect x="410" y="566" width="6" height="132" rx="3" fill="#545454"/>
+<text x="18" y="727" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Extracted Type</text>
+<rect x="148" y="712" width="274" height="22" rx="4" fill="#545454"/>
+<text x="156" y="728" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Dense</text>
+<text x="412" y="728" font-size="13" fill="#9a9a9a" text-anchor="end" font-weight="normal">▾</text>
+<text x="18" y="752" font-size="11" fill="#d9a441" text-anchor="start" font-weight="normal" font-style="italic">only for Extracted Type = Dense:</text>
+<text x="18" y="775" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Dense Type</text>
+<rect x="148" y="760" width="274" height="22" rx="4" fill="#545454"/>
+<text x="156" y="776" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">WendlandC6</text>
+<text x="412" y="776" font-size="13" fill="#9a9a9a" text-anchor="end" font-weight="normal">▾</text>
+<text x="18" y="803" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Dense Norm</text>
+<rect x="148" y="788" width="274" height="22" rx="4" fill="#545454"/>
+<text x="156" y="804" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">SPHInterpolation</text>
+<text x="412" y="804" font-size="13" fill="#9a9a9a" text-anchor="end" font-weight="normal">▾</text>
+<text x="18" y="828" font-size="11" fill="#d9a441" text-anchor="start" font-weight="normal" font-style="italic">only for Dense Norm = VoxelVolume:</text>
+<rect x="18" y="836" width="404" height="22" rx="4" fill="#545454"/>
+<text x="28" y="852" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Shader From Min</text>
+<text x="412" y="852" font-size="13" fill="#e6e6e6" text-anchor="end" font-weight="normal">0.000</text>
+<rect x="18" y="864" width="404" height="22" rx="4" fill="#545454"/>
+<text x="28" y="880" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Shader From Max</text>
+<text x="412" y="880" font-size="13" fill="#e6e6e6" text-anchor="end" font-weight="normal">0.000</text>
+<text x="18" y="904" font-size="11" fill="#d9a441" text-anchor="start" font-weight="normal" font-style="italic">only for Extracted Type = Particle:</text>
+<text x="18" y="927" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Particle Type</text>
+<rect x="148" y="912" width="274" height="22" rx="4" fill="#545454"/>
+<text x="156" y="928" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Geometry Nodes</text>
+<text x="412" y="928" font-size="13" fill="#9a9a9a" text-anchor="end" font-weight="normal">▾</text>
+<rect x="18" y="940" width="404" height="22" rx="4" fill="#545454"/>
+<text x="28" y="956" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Radius Multiplier</text>
+<text x="412" y="956" font-size="13" fill="#e6e6e6" text-anchor="end" font-weight="normal">0.00</text>
+<rect x="18" y="968" width="404" height="22" rx="4" fill="#545454"/>
+<text x="28" y="984" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Min. Value</text>
+<text x="412" y="984" font-size="13" fill="#e6e6e6" text-anchor="end" font-weight="normal">-340282346638528859…</text>
+<rect x="18" y="996" width="404" height="22" rx="4" fill="#545454"/>
+<text x="28" y="1012" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Max. Value</text>
+<text x="412" y="1012" font-size="13" fill="#e6e6e6" text-anchor="end" font-weight="normal">340282346638528859…</text>
+<rect x="18" y="1024" width="404" height="22" rx="4" fill="#545454"/>
+<text x="28" y="1040" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Mat. Density</text>
+<text x="412" y="1040" font-size="13" fill="#e6e6e6" text-anchor="end" font-weight="normal">1.00</text>
+<text x="18" y="1067" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Anim Type</text>
+<rect x="148" y="1052" width="274" height="22" rx="4" fill="#545454"/>
+<text x="156" y="1068" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">NONE</text>
+<text x="412" y="1068" font-size="13" fill="#9a9a9a" text-anchor="end" font-weight="normal">▾</text>
+<text x="18" y="1092" font-size="11" fill="#d9a441" text-anchor="start" font-weight="normal" font-style="italic">only for Anim Type other than NONE:</text>
+<rect x="18" y="1100" width="404" height="22" rx="4" fill="#545454"/>
+<text x="28" y="1116" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Frame</text>
+<text x="412" y="1116" font-size="13" fill="#e6e6e6" text-anchor="end" font-weight="normal">0</text>
+<rect x="18" y="1128" width="404" height="22" rx="4" fill="#545454"/>
+<text x="28" y="1144" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Task Counter</text>
+<text x="412" y="1144" font-size="13" fill="#e6e6e6" text-anchor="end" font-weight="normal">0</text>
+<rect x="18" y="1156" width="404" height="22" rx="4" fill="#545454"/>
+<text x="28" y="1172" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Start  (read-only)</text>
+<text x="412" y="1172" font-size="13" fill="#e6e6e6" text-anchor="end" font-weight="normal">0</text>
+<rect x="18" y="1184" width="404" height="22" rx="4" fill="#545454"/>
+<text x="28" y="1200" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">End  (read-only)</text>
+<text x="412" y="1200" font-size="13" fill="#e6e6e6" text-anchor="end" font-weight="normal">0</text>
+<text x="18" y="1224" font-size="11" fill="#d9a441" text-anchor="start" font-weight="normal" font-style="italic">only for Anim Type = ALL(path):</text>
+<rect x="18" y="1235" width="16" height="16" rx="3" fill="#4772b3"/>
+<text x="26" y="1248" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="normal">✓</text>
+<text x="42" y="1248" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Replace Path</text>
+<text x="18" y="1273" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Orig Path:</text>
+<rect x="148" y="1258" width="274" height="22" rx="4" fill="#1d1d1d"/>
+<text x="156" y="1274" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">/cluster/out/</text>
+<text x="18" y="1301" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">New Path:</text>
+<rect x="148" y="1286" width="274" height="22" rx="4" fill="#1d1d1d"/>
+<text x="156" y="1302" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">/mnt/cluster/out/</text>
+<rect x="10" y="1322" width="420" height="64" rx="5" fill="#353535" stroke="#474747"/>
+<rect x="18" y="1330" width="404" height="22" rx="4" fill="#4772b3"/>
+<text x="220.0" y="1346" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="normal">Extract Data</text>
+<rect x="18" y="1361" width="16" height="16" rx="3" fill="#545454"/>
+<text x="42" y="1374" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Register</text>
+<rect x="4" y="1398" width="432" height="26" rx="3" fill="#3a3a3a"/>
+<text x="14" y="1415" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="bold">▾  Data</text>
+<circle cx="488" cy="1411.0" r="11" fill="#4772b3"/>
+<text x="488" y="1415.5" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">7</text>
+<line x1="468" y1="1411.0" x2="477" y2="1411.0" stroke="#4772b3" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="10" y="1430" width="420" height="64" rx="5" fill="#353535" stroke="#474747"/>
+<text x="18" y="1453" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Material</text>
+<rect x="18" y="1464" width="404" height="22" rx="4" fill="#545454"/>
+<text x="28" y="1480" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Density</text>
+<text x="412" y="1480" font-size="13" fill="#e6e6e6" text-anchor="end" font-weight="normal">1.000</text>
+<rect x="10" y="1500" width="420" height="94" rx="5" fill="#353535" stroke="#474747"/>
+<rect x="18" y="1508" width="404" height="22" rx="4" fill="#565656"/>
+<text x="220.0" y="1524" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="normal">Find BBOX</text>
+<rect x="18" y="1536" width="404" height="22" rx="4" fill="#565656"/>
+<text x="220.0" y="1552" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="normal">Select BBOX</text>
+<rect x="18" y="1564" width="404" height="22" rx="4" fill="#565656"/>
+<text x="220.0" y="1580" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="normal">Move BBOX to Cursor</text>
+<rect x="10" y="1600" width="420" height="98" rx="5" fill="#353535" stroke="#474747"/>
+<text x="18" y="1623" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Select VDB</text>
+<rect x="18" y="1632" width="404" height="56" rx="4" fill="#262626" stroke="#474747"/>
+<rect x="22" y="1638" width="384" height="20" rx="3" fill="#334d80"/>
+<text x="30" y="1653" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal">▣  Gas - Density - Gas-Density-out_…</text>
+<text x="30" y="1675" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal">▣  Gas - Temperature - Gas-Temp…</text>
+<rect x="410" y="1638" width="6" height="44" rx="3" fill="#545454"/>
+<rect x="10" y="1704" width="420" height="154" rx="5" fill="#353535" stroke="#474747"/>
+<text x="18" y="1727" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Merge VDB</text>
+<rect x="18" y="1738" width="404" height="22" rx="4" fill="#565656"/>
+<text x="220.0" y="1754" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="normal">Deselect All</text>
+<rect x="18" y="1764" width="404" height="56" rx="4" fill="#262626" stroke="#474747"/>
+<text x="30" y="1785" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal">▣  Gas - Density - Gas-Density-out_…</text>
+<text x="30" y="1807" font-size="12" fill="#e6e6e6" text-anchor="start" font-weight="normal">▣  Gas - Temperature - Gas-Temp…</text>
+<rect x="410" y="1770" width="6" height="44" rx="3" fill="#545454"/>
+<rect x="18" y="1828" width="404" height="22" rx="4" fill="#565656"/>
+<text x="220.0" y="1844" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="normal">MergeVDB</text>
+<rect x="10" y="1864" width="420" height="64" rx="5" fill="#353535" stroke="#474747"/>
+<text x="18" y="1887" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Histogram</text>
+<rect x="18" y="1898" width="404" height="22" rx="4" fill="#565656"/>
+<text x="220.0" y="1914" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="normal">Histogram VDB</text>
+<rect x="10" y="1934" width="420" height="120" rx="5" fill="#353535" stroke="#474747"/>
+<text x="18" y="1957" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">2D Image</text>
+<text x="18" y="1983" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Slice Axis</text>
+<rect x="148" y="1968" width="274" height="22" rx="4" fill="#545454"/>
+<text x="156" y="1984" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">X</text>
+<text x="412" y="1984" font-size="13" fill="#9a9a9a" text-anchor="end" font-weight="normal">▾</text>
+<rect x="18" y="1996" width="404" height="22" rx="4" fill="#545454"/>
+<text x="28" y="2012" font-size="13" fill="#e6e6e6" text-anchor="start" font-weight="normal">Slice Number</text>
+<text x="412" y="2012" font-size="13" fill="#e6e6e6" text-anchor="end" font-weight="normal">0</text>
+<rect x="18" y="2024" width="404" height="22" rx="4" fill="#565656"/>
+<text x="220.0" y="2040" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="normal">VDB to PNG</text>
+</svg>
