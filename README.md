@@ -47,6 +47,8 @@ This work was supported by the SPACE project under grant agreement No 101093441.
 
 This work was also supported by the Ministry of Education, Youth and Sports of the Czech Republic through the e-INFRA CZ (ID:90254).
 
+We acknowledge EuroHPC Joint Undertaking for awarding us access to Leonardo hosted by CINECA, Italy, MareNostrum 5 hosted by the Barcelona Supercomputing Center (BSC), Spain, and Karolina hosted by IT4Innovations National Supercomputing Center, Czech Republic.
+
 ## References
 
 - Jaros, M., Strakos, P., Barbosa, J., Riha, L., and Rizzi, S. (2026). [Visualizing the Cosmos: Bridging Astrophysical Simulations with Volume Rendering](https://doi.org/10.2312/visgap.20261003). VisGap 2026.
