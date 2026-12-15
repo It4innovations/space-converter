@@ -56,6 +56,7 @@ option(WITH_CUDA_MALLOCMANAGED "Enable CUDA unified memory (managed memory)" OFF
 option(WITH_GPU_HIP "Enable GPU HIP (AMD ROCm)" OFF)
 option(WITH_HIP_AWARE_MPI "Enable GPU-aware MPI for direct device-buffer transfers (e.g. Cray MPICH with GTL on LUMI)" OFF)
 option(WITH_HIP_MALLOCMANAGED "Enable HIP unified memory (managed memory)" OFF)
+option(WITH_HIP_UNSAFE_FP_ATOMICS "Use hardware floating-point atomics on AMD GPUs (-munsafe-fp-atomics)" ON)
 
 option(WITH_MERIC  "Enable MERIC" OFF)
 ########################################################
@@ -175,6 +176,16 @@ if(WITH_GPU_HIP)
     endif()
 
     enable_language(HIP)
+
+    # Without -munsafe-fp-atomics, float/double atomicAdd is compiled to a compare-and-swap loop on
+    # gfx90a (MI250X). Under high contention (e.g. dense SPH deposition of a densely populated grid)
+    # this makes the GPU voxelization ~25x slower. The hardware atomics require coarse-grained device
+    # memory (hipMalloc), so they are not enabled together with managed memory.
+    if(WITH_HIP_UNSAFE_FP_ATOMICS AND NOT WITH_HIP_MALLOCMANAGED)
+        add_compile_options($<$<COMPILE_LANGUAGE:HIP>:-munsafe-fp-atomics>)
+    elseif(WITH_HIP_UNSAFE_FP_ATOMICS)
+        message(STATUS "WITH_HIP_UNSAFE_FP_ATOMICS ignored: not compatible with WITH_HIP_MALLOCMANAGED")
+    endif()
 
     # hip::host carries the HIP include dirs and libamdhip64 for plain C++ TUs;
     # hipCUB/rocPRIM/rocThrust are header-only and live in the same ROCm prefix.
