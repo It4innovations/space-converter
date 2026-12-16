@@ -38,7 +38,7 @@ namespace space_converter {
 	{
 		if (print) {
 		std::cout << "SpaceConverter " << SPACE_CONVERTER_VERSION << "\n" << std::endl;
-		std::cout << "./space_converter --data-type [GADGET, GADGET_SIMPLE, CHANGA_TIPSY, CHANGA_NCHILADA, HACC_GENERICIO, HACC_BIN, IPIC3D_HDF5, PLUTO_VTK, RAMSES, BHAC, FIL, FIL_GRACE] <options> <args>" << std::endl;
+		std::cout << "./space_converter --data-type [GADGET, GADGET_SIMPLE, CHANGA_TIPSY, CHANGA_NCHILADA, HACC_GENERICIO, HACC_BIN, HACC_VTU, IPIC3D_HDF5, PLUTO_VTK, RAMSES, BHAC, FIL, FIL_GRACE] <options> <args>" << std::endl;
 
 		// === General Options ===
 		std::cout << "\noptions (defaults in brackets):" << std::endl;
@@ -137,6 +137,13 @@ namespace space_converter {
 
 		std::cout << "\nHACC_BIN args:" << std::endl;
 		std::cout << "\t--haccbin-file FILE         : HACC binary format file path" << std::endl;
+
+		std::cout << "\nHACC_VTU args (needs WITH_HACC and WITH_VTK):" << std::endl;
+		std::cout << "\t--haccvtu-file FILE         : HACC particles in a VTK XML .vtu/.vtp file (one point per particle;" << std::endl;
+		std::cout << "\t                              blocks: Positions, Velocities from vx/vy/vz, then every other point array;" << std::endl;
+		std::cout << "\t                              mass/rho/hh/mask arrays give mass, density, smoothing length and type)" << std::endl;
+		std::cout << "\t--haccvtu-mask-bits B S W G A : Bit indices of the mask flags baryon, star, wind, star-forming gas, AGN" << std::endl;
+		std::cout << "\t                              [2 5 6 7 8]" << std::endl;
 
 		std::cout << "\nIPIC3D_HDF5 args:" << std::endl;
 		std::cout << "\t--hdf5-file FILE            : iPIC3D HDF5 file path (all species, fields and moments are loaded automatically)" << std::endl;
@@ -246,6 +253,8 @@ namespace space_converter {
 			{ "--rho-name", 1 },
 			{ "--hsml-name", 1 },
 			{ "--haccbin-file", 1 },
+			{ "--haccvtu-file", 1 },
+			{ "--haccvtu-mask-bits", 5 },
 			// iPIC3D
 			{ "--hdf5-file", 1 },
 			{ "--num-files", 1 },

@@ -130,7 +130,7 @@ Priority: **M** = mandatory core function, **O** = optional, enabled by a build 
 
 | ID | Requirement | Prio | Status |
 |---|---|---|---|
-| FR-01 | The converter shall select the reader with `--data-type` from GADGET, GADGET_SIMPLE, CHANGA_TIPSY, CHANGA_NCHILADA, HACC_GENERICIO, HACC_BIN, IPIC3D_HDF5, PLUTO_VTK, RAMSES, BHAC, FIL, FIL_GRACE. An unknown type or a type not compiled in shall stop with an error. | M | I |
+| FR-01 | The converter shall select the reader with `--data-type` from GADGET, GADGET_SIMPLE, CHANGA_TIPSY, CHANGA_NCHILADA, HACC_GENERICIO, HACC_BIN, HACC_VTU, IPIC3D_HDF5, PLUTO_VTK, RAMSES, BHAC, FIL, FIL_GRACE. An unknown type or a type not compiled in shall stop with an error. | M | I |
 | FR-02 | Read OpenGADGET3 snapshots through the bundled OpenGADGET3 I/O layer (6 particle types, Format 2, tuning parameters `--max-mem-size`, `--buffer-size`, `--part-alloc-factor`, `--bh-count`). | M | I |
 | FR-03 | Read GADGET Format-2 snapshots (single- or multi-file) with a simplified reader (`GADGET_SIMPLE`), including mass-table handling and per-type block presence. | M | I |
 | FR-04 | Read ChaNGa Tipsy files (gas, dark, star; optional auxiliary arrays via `--filter-in`) in either byte order. | M | I |

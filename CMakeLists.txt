@@ -112,8 +112,10 @@ if(WITH_VTK)
         find_package(VTK REQUIRED COMPONENTS
             CommonCore
             CommonDataModel
+            IOCore
             IOLegacy
             IOXML
+            IOXMLParser
             IOParallelXML
         )
         # vtk-config.cmake declares option(BUILD_SHARED_LIBS ON); keep the

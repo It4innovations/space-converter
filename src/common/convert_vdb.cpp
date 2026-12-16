@@ -1519,7 +1519,23 @@ namespace space_converter {
 					// Check if we have precomputed density for this particle
 					int particle_type = get_particle_type(id);
 					if (cache_manager.rho_particles_per_ptype.size() > 0 && cache_manager.rho_particles_per_ptype[particle_type].size() > 0) {
-						return cache_manager.rho_particles_per_ptype[particle_type][id - cache_manager.particles_ptype_offset[particle_type]];
+						const std::vector<float>& rho = cache_manager.rho_particles_per_ptype[particle_type];
+						// The cache is compact per type. `id - offset` is that compact slot only
+						// when the reader returns its particles sorted by type (GADGET, CHANGA);
+						// readers with interleaved types (HACC: type from the mask) need the
+						// compact slot of this reader id, from the ascending slot -> id map.
+						size_t k = (size_t)(id - cache_manager.particles_ptype_offset[particle_type]);
+						if ((int)cache_manager.particles_reader_id_per_ptype.size() > particle_type &&
+							!cache_manager.particles_reader_id_per_ptype[particle_type].empty()) {
+							const std::vector<size_t>& ids = cache_manager.particles_reader_id_per_ptype[particle_type];
+							if (k >= ids.size() || ids[k] != id) {
+								auto it = std::lower_bound(ids.begin(), ids.end(), (size_t)id);
+								k = (it != ids.end() && *it == id) ? (size_t)(it - ids.begin()) : rho.size();
+							}
+						}
+						if (k < rho.size()) {
+							return rho[k];
+						}
 					}
 				}
 

@@ -345,6 +345,30 @@ reader_case tipsy_dark 350 1 0 --data-type CHANGA_TIPSY --tipsy-file "$SC_OUT/ti
 python3 "$HERE/gen_haccbin.py" "$SC_OUT/haccbin_test" >/dev/null
 reader_case haccbin 800 0 0 --data-type HACC_BIN --haccbin-file "$SC_OUT/haccbin_test"
 
+# HACC_VTU (needs WITH_HACC + WITH_VTK): the same 800 particles as VTK XML: raw appended
+# (each rank reads only its slice), zlib-compressed (one / several blocks per array), and a
+# 2-piece .pvtu; on 2 and 3 ranks (3 ranks > 2 pieces: one rank reads no piece)
+python3 "$HERE/gen_haccvtu.py" "$SC_OUT/haccvtu_test" >/dev/null
+reader_case haccvtu      800 0 0 --data-type HACC_VTU --haccvtu-file "$SC_OUT/haccvtu_test.vtu"
+reader_case haccvtu_zlib 800 0 0 --data-type HACC_VTU --haccvtu-file "$SC_OUT/haccvtu_test_zlib.vtu"
+reader_case haccvtu_zlibmb 800 0 0 --data-type HACC_VTU --haccvtu-file "$SC_OUT/haccvtu_test_zlibmb.vtu"
+reader_case haccvtu_pvtu 800 0 0 --data-type HACC_VTU --haccvtu-file "$SC_OUT/haccvtu_test.pvtu"
+if [ -f "$SC_OUT/t10_haccvtu.log" ] && ! grep -q "Unknown data type" "$SC_OUT/t10_haccvtu.log"; then
+    for np in 2 3; do
+        for f in haccvtu_test.vtu haccvtu_test_zlibmb.vtu haccvtu_test.pvtu; do
+            log="$SC_OUT/t10_haccvtu_np$np.log"
+            rm -f "$SC_OUT"/*.vdb 2>/dev/null
+            launch $np "$SC_BIN" --data-type HACC_VTU --haccvtu-file "$SC_OUT/$f" --output-path "$SC_OUT" --grid-dim 32 \
+                --export-data 0 0 >"$log" 2>&1
+            if [ "$(count_of "$log")" = "800" ]; then
+                ok "haccvtu_np$np ($f): 800 particles over $np ranks"
+            else
+                bad "haccvtu_np$np ($f): count=$(count_of "$log" || echo '?') (expected 800) — see $(basename "$log")"
+            fi
+        done
+    done
+fi
+
 python3 "$HERE/gen_pluto_vtk.py" "$SC_OUT/pluto_test.vtk" >/dev/null
 reader_case pluto 1536 0 0 --data-type PLUTO_VTK --vtk-file "$SC_OUT/pluto_test.vtk"
 

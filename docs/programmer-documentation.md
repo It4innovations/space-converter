@@ -99,7 +99,7 @@ This is the `-h` output of the 2.0.1 build used for verification: Windows, all r
 
 ```text
 space_converter --data-type TYPE <reader args> <options>
-TYPE = GADGET | GADGET_SIMPLE | CHANGA_TIPSY | CHANGA_NCHILADA | HACC_GENERICIO | HACC_BIN |
+TYPE = GADGET | GADGET_SIMPLE | CHANGA_TIPSY | CHANGA_NCHILADA | HACC_GENERICIO | HACC_BIN | HACC_VTU |
        IPIC3D_HDF5 | PLUTO_VTK | RAMSES | BHAC | FIL | FIL_GRACE
 ```
 
@@ -183,6 +183,7 @@ TYPE = GADGET | GADGET_SIMPLE | CHANGA_TIPSY | CHANGA_NCHILADA | HACC_GENERICIO 
 | CHANGA_NCHILADA | `--nc-dir` |
 | HACC_GENERICIO | `--genericio-file`, `--pos-names x y z`, `--vel-names vx vy vz`, `--mass-name`, `--rho-name`, `--hsml-name` |
 | HACC_BIN | `--haccbin-file` |
+| HACC_VTU | `--haccvtu-file` (`.vtu`, `.vtp`, `.pvtu`, `.pvtp`; needs `WITH_VTK`), `--haccvtu-mask-bits B S W G A` |
 | IPIC3D_HDF5 | `--hdf5-file`, `--num-files`, `--settings-file`, `--cycle`, `--periodic-pad`, `--particles-group`, `--no-grid` |
 | PLUTO_VTK | `--vtk-file`, `--scalar-names NAME...` |
 | RAMSES | `--ramses-output`, `--ramses-levelmax`, `--ramses-filter F MIN MAX` (repeatable), `--no-gas`, `--no-particles` |

@@ -28,6 +28,11 @@ set(INC
     utility/GenericIO
 )
 
+if(WITH_VTK)
+    # HACC_VTU reads .vtu/.vtp files with the VTK XML readers
+    list(APPEND INC ${VTK_INCLUDE_DIRS})
+endif()
+
 set(SRC_GENERICIO
     hacc_genericio_extract_iolib.cpp
     hacc_genericio_extract_iolib.h
@@ -36,6 +41,11 @@ set(SRC_GENERICIO
 set(SRC_HACCBIN
     haccbin_extract_iolib.cpp
     haccbin_extract_iolib.h
+)
+
+set(SRC_HACCVTU
+    haccvtu_extract_iolib.cpp
+    haccvtu_extract_iolib.h
 )
 
 if(WITH_OPENMP)
@@ -52,6 +62,11 @@ if(WITH_OPENVDB OR WITH_NANOVDB)
         haccbin_convert_vdb.cpp
         haccbin_convert_vdb.h
     )    
+
+    list(APPEND SRC_HACCVTU
+        haccvtu_convert_vdb.cpp
+        haccvtu_convert_vdb.h
+    )
 endif()
 
 if(WITH_NANOVDB)
@@ -114,3 +129,24 @@ install (TARGETS haccbin_converter
     ARCHIVE DESTINATION lib
     RUNTIME DESTINATION bin
 )
+########################################################
+if(WITH_VTK)
+    add_library(haccvtu_converter ${SRC_HACCVTU})
+    target_link_libraries(
+       haccvtu_converter
+       $<IF:$<CONFIG:Debug>,${OPENVDB_LIBRARIES_DEBUG},${OPENVDB_LIBRARIES}>
+       $<IF:$<CONFIG:Debug>,${TBB_LIBRARIES_DEBUG},${TBB_LIBRARIES}>
+       ${MPI_LIBRARIES}
+       ${MPI_msmpi_LIBRARY}
+       ${VTK_LIBRARIES}
+    )
+
+    target_link_libraries(haccvtu_converter space_common)
+
+    install (TARGETS haccvtu_converter
+        EXPORT space_converter_targets
+        LIBRARY DESTINATION lib
+        ARCHIVE DESTINATION lib
+        RUNTIME DESTINATION bin
+    )
+endif()

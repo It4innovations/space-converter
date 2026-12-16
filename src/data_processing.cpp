@@ -37,6 +37,9 @@
 #ifdef WITH_HACC
 #	include "hacc/haccbin_convert_vdb.h"
 #	include "hacc/hacc_genericio_convert_vdb.h"
+#	ifdef WITH_VTK
+#		include "hacc/haccvtu_convert_vdb.h"
+#	endif
 #endif
 
 #ifdef WITH_IPIC3D
@@ -90,8 +93,13 @@
 #	include <vtkPolyData.h>
 #	include <vtkSmartPointer.h>
 #	include <vtkXMLImageDataWriter.h>
-#	include <vtkXMLPPolyDataWriter.h>
 #	include <vtkXMLPolyDataWriter.h>
+// The .pvtp index writer lives in the IOParallelXML module; a manually supplied VTK
+// without it (e.g. the VTK inside a VisIt install) still builds, without the index.
+#	if __has_include(<vtkXMLPPolyDataWriter.h>)
+#		include <vtkXMLPPolyDataWriter.h>
+#		define SPACE_HAVE_VTK_PXML
+#	endif
 #endif
 
 #include "utility/logging.h"
@@ -293,6 +301,7 @@ namespace space_converter {
 	 *   - HACC_GENERICIO: HACC GenericIO format (if compiled with support)
 	 *   - HDF5: HDF5 format (if compiled with support)
 	 *   - HACC_BIN: HACC binary format
+	 *   - HACC_VTU: HACC particles in VTK XML .vtu/.vtp (if compiled with HACC and VTK support)
 	 *   - IPIC3D_HDF5: iPIC3D HDF5 format (if compiled with support)
 	 *   - PLUTO_VTK: PLUTO VTK rectilinear grid format (if compiled with support)
 	 *   - RAMSES: RAMSES AMR output directory (if compiled with support)
@@ -327,6 +336,11 @@ namespace space_converter {
 		else if (from_cl.data_type == "HACC_BIN") {
 			convert_vdb_base = new haccbin::ConvertVDBHACCBin();
 		}
+#	ifdef WITH_VTK
+		else if (from_cl.data_type == "HACC_VTU") {
+			convert_vdb_base = new haccvtu::ConvertVDBHACCVtu();
+		}
+#	endif
 #endif
 #ifdef WITH_IPIC3D
 		else if (from_cl.data_type == "IPIC3D_HDF5") {
@@ -359,7 +373,7 @@ namespace space_converter {
 		}
 #endif
 		else {
-			throw std::runtime_error("Unknown data type [GADGET, CHANGA_TIPSY, CHANGA_NCHILADA, HACC_GENERICIO, HACC_BIN, IPIC3D_HDF5, PLUTO_VTK, RAMSES, BHAC, FIL, FIL_GRACE]");
+			throw std::runtime_error("Unknown data type [GADGET, CHANGA_TIPSY, CHANGA_NCHILADA, HACC_GENERICIO, HACC_BIN, HACC_VTU, IPIC3D_HDF5, PLUTO_VTK, RAMSES, BHAC, FIL, FIL_GRACE]");
 		}
 
 		// Other params
@@ -415,7 +429,14 @@ namespace space_converter {
 					printf("Note: --skip-cache-manager ignored, --calc-radius-neigh needs the cached particle arrays\n");
 				skip = false;
 			}
-#endif			
+#endif
+			// The radius/rho file holds compact per-type arrays; mapping a reader id onto its
+			// slot needs the cached slot -> reader id map (types may be interleaved, e.g. HACC).
+			if (skip && space_data.calc_radius_neigh_file.length() > 0) {
+				if (from_cl.world_rank == 0)
+					printf("Note: --skip-cache-manager ignored, --calc-radius-neigh-file needs the cached particle arrays\n");
+				skip = false;
+			}
 			if (skip && space_data.extracted_type == common::SpaceData::ExtractedType::eParticle) {
 				if (from_cl.world_rank == 0)
 					printf("Note: --skip-cache-manager ignored, raw particle export needs the cached particle arrays\n");
@@ -1954,6 +1975,7 @@ namespace space_converter {
 
 				printf("finished: %s\n", full_filepath.c_str());
 
+#ifdef SPACE_HAVE_VTK_PXML
 				if (!only_rank0 || (from_cl.world_rank == 0 && (space_data.anim_type != common::SpaceData::AnimType::eNone && space_data.anim_type != common::SpaceData::AnimType::eAllMerge))) {
 					std::string pfull_filepath = full_filepath;
 					const std::string part_ext = ".part.vtp";
@@ -1978,6 +2000,11 @@ namespace space_converter {
 
 					printf("finished: %s\n", pfull_filepath.c_str());
 				}
+#else
+				if (!only_rank0 && from_cl.world_rank == 0) {
+					printf("note: VTK without IOParallelXML, no .pvtp index written\n");
+				}
+#endif
 			}
 		}
 #endif

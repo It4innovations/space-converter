@@ -250,6 +250,11 @@ if(WITH_HACC)
     target_link_libraries(space_converter hacc_genericio_converter haccbin_converter)
 endif()
 
+if(WITH_HACC AND WITH_VTK)
+    # HACC_VTU needs the VTK XML readers
+    target_link_libraries(space_converter haccvtu_converter)
+endif()
+
 if(WITH_PLUTO)
     target_link_libraries(space_converter pluto_vtk_converter)
 endif()

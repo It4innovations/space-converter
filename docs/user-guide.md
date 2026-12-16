@@ -466,6 +466,7 @@ The reader is selected with `--data-type`. GADGET, GADGET_SIMPLE and the two Cha
 | `CHANGA_NCHILADA` | ChaNGa NChilada directory | always | `--nc-dir DIR` |
 | `HACC_GENERICIO` | HACC GenericIO | `WITH_HACC` | `--genericio-file FILE` |
 | `HACC_BIN` | HACC binary particle files | `WITH_HACC` | `--haccbin-file FILE` |
+| `HACC_VTU` | HACC particles in VTK XML `.vtu`/`.vtp` (one point per particle) or parallel `.pvtu`/`.pvtp` | `WITH_HACC` + `WITH_VTK` | `--haccvtu-file FILE` |
 | `IPIC3D_HDF5` | iPIC3D HDF5 restart output (particles, fields, moments) | `WITH_IPIC3D` (needs HDF5) | `--hdf5-file FILE` |
 | `PLUTO_VTK` | PLUTO legacy VTK rectilinear grid | `WITH_PLUTO` (needs VTK) | `--vtk-file FILE` |
 | `RAMSES` | RAMSES AMR cells, particles and sinks | `WITH_RAMSES` | `--ramses-output DIR` |
@@ -515,10 +516,11 @@ Types Gas, Dark and Stars. Tipsy blocks: Position, Mass, Velocity, Softening, Po
 
 - `--filter-in FILE` (Tipsy): prefix of auxiliary files with additional per-particle fields.
 
-#### HACC_GENERICIO and HACC_BIN
+#### HACC_GENERICIO, HACC_BIN and HACC_VTU
 
 - GenericIO: one type (`HACC`), one block per variable in the file. `--pos-names x y z` and `--vel-names vx vy vz` name the position and velocity fields (defaults `x y z`), and `--mass-name`, `--rho-name` and `--hsml-name` name mass, density and smoothing length (otherwise 0).
 - Binary: types DarkMatter, Baryon, BaryonStar, BaryonWind, BaryonGas and DarkMatterAGN (derived from the mask); blocks Pos, Vel, Mass, UU, HH (smoothing length), MU, Rho, Phi, Id, Mask.
+- VTU: the same six types as the binary reader, from the `mask` point array (all DarkMatter without one). `--haccvtu-mask-bits B S W G A` sets the bit indices of the baryon, star, wind, star-forming-gas and AGN flags; the default `2 5 6 7 8` fits HACC hydro output, where bit 2 (value 4), not bit 1, separates baryons from dark matter. Blocks: 0 Positions, 1 Velocities (from `vx`, `vy`, `vz`), then every other point array under its own name in file order (for HACC hydro output: mass, uu, hh, mu, rho, zmet, yhe, phi, id, mask; use `--info` to list them). Mass, density and smoothing length come from the `mass`, `rho` and `hh` arrays. The file is read with VTK, in parallel: for a single-piece `.vtu`/`.vtp` each MPI rank reads only its contiguous slice of the point arrays (`vtkXMLDataParser::ReadAppendedData`/`ReadInlineData`, any encoding or compressor), the cells are never read; for a `.pvtu`/`.pvtp` each rank reads its share of the pieces.
 
 #### IPIC3D_HDF5
 
@@ -593,7 +595,7 @@ Type 0 = cells of the AMR blocks (`volume_out_NNNNNN.h5`). Blocks: Pos, Mass, Rh
 space_converter --data-type TYPE <reader arguments> <options>
 ```
 
-`TYPE` is one of `GADGET`, `GADGET_SIMPLE`, `CHANGA_TIPSY`, `CHANGA_NCHILADA`, `HACC_GENERICIO`, `HACC_BIN`, `IPIC3D_HDF5`, `PLUTO_VTK`, `RAMSES`, `BHAC`, `FIL`, `FIL_GRACE`. The reader arguments are listed in [Supported Data Formats](https://github.com/It4innovations/space-converter/wiki/Supported-Data-Formats). `space_converter -h` prints the full option list of your build (options of features that were not compiled in are hidden).
+`TYPE` is one of `GADGET`, `GADGET_SIMPLE`, `CHANGA_TIPSY`, `CHANGA_NCHILADA`, `HACC_GENERICIO`, `HACC_BIN`, `HACC_VTU`, `IPIC3D_HDF5`, `PLUTO_VTK`, `RAMSES`, `BHAC`, `FIL`, `FIL_GRACE`. The reader arguments are listed in [Supported Data Formats](https://github.com/It4innovations/space-converter/wiki/Supported-Data-Formats). `space_converter -h` prints the full option list of your build (options of features that were not compiled in are hidden).
 
 Unknown flags, missing values and invalid numbers stop the program with an error.
 
