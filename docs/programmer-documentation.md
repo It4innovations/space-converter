@@ -152,7 +152,7 @@ TYPE = GADGET | GADGET_SIMPLE | CHANGA_TIPSY | CHANGA_NCHILADA | HACC_GENERICIO 
 | `--radius-const R` | Fixed radius in voxels [0 = off] |
 | `--radius-mult M` | Scale the per-particle radius [0 = off] |
 | `--calc-radius-neigh N` | k-NN radius |
-| `--calc-radius-neigh-rho-kernel N` | Kernel id for the k-NN density [default Wendland C6, enum value 5; the help prints "6=WendlandC6", see verification §6] |
+| `--calc-radius-neigh-rho-kernel N` | Kernel id for the k-NN density, ids as `--dense-type` [default Wendland C6, enum value 5] |
 | `--calc-radius-neigh-file FILE` | Read/write radii (`FILE.<type>.bin`) |
 | `--nanoflann`, `--cudakdtree`, `--cudakdtree-cpu` | k-NN back end |
 | `--dense-loop-over-voxels` | Voxel-centric dense loop |

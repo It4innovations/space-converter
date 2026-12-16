@@ -660,7 +660,7 @@ Defaults are in brackets.
 | `--radius-const R` | Fixed radius in voxels for all particles (0 = use the per-particle radius) [0] |
 | `--radius-mult M` | Scale the per-particle radius (0 = leave it) [0] |
 | `--calc-radius-neigh N` | Compute each particle's radius from its N nearest neighbours (needs nanoflann or cudaKDTree) |
-| `--calc-radius-neigh-rho-kernel N` | Kernel for the k-NN density estimate [6 = Wendland C6] |
+| `--calc-radius-neigh-rho-kernel N` | Kernel for the k-NN density estimate, ids as `--dense-type` [5 = Wendland C6] |
 | `--calc-radius-neigh-file FILE` | Read or write the computed radii (per-type `.N.bin` files) |
 | `--nanoflann`, `--cudakdtree`, `--cudakdtree-cpu` | Choose the k-NN implementation |
 | `--dense-loop-over-voxels` | Dense grid computed per voxel with KD-tree queries instead of per particle (needs `--calc-radius-neigh`) |
@@ -704,7 +704,7 @@ Dense SPH grid (Wendland C6, SPH interpolation) of a zoom region:
 
 ```bash
 srun -n 64 space_converter --data-type GADGET_SIMPLE --gadget-file data/snap_091 --output-path out \
-    --grid-dim 500 --export-data 0 6 --dense-type 6 --dense-norm 2 --bbox 450 500 470 510 560 530
+    --grid-dim 500 --export-data 0 6 --dense-type 5 --dense-norm 2 --bbox 450 500 470 510 560 530
 ```
 
 Radii from the 32 nearest neighbours on the GPU (CUDA build with cudaKDTree), one rank per GPU:

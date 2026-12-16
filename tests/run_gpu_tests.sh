@@ -170,7 +170,7 @@ else
 fi
 
 # ── G2: GPU dense splat equals CPU ───────────────────────────────────────────
-note "G2: dense CPU vs GPU (WendlandC6, radius-const)"
+note "G2: dense CPU vs GPU (WendlandC8, radius-const)"
 run_case "$SC_OUT/g2_cpu.log" 1 --export-data 0 0 "${DENSE[@]}"; keep_raw "$SC_OUT/g2_cpu.raw"
 run_case "$SC_OUT/g2_gpu.log" 1 --export-data 0 0 "${DENSE[@]}" --gpu; keep_raw "$SC_OUT/g2_gpu.raw"
 if python3 "$HERE/compare_raw.py" "$SC_OUT/g2_cpu.raw" "$SC_OUT/g2_gpu.raw" 1e-3 1e-5 > "$SC_OUT/g2_cmp.log" 2>&1; then

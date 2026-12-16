@@ -459,4 +459,4 @@ These come from the code, the developer notes and the checks made for this packa
 5. BSPACE cannot import CUB, and its operation is verified manually only.
 6. The protocol has no authentication or version negotiation.
 7. Quantities are in code units. iPIC3D grid nodes are exposed as synthetic particles, which the review flagged as a design TODO (M5).
-8. The help text and one test description call `--dense-type 6` "Wendland C6". In the enum, 6 is Wendland C8 and 5 is Wendland C6.
+8. (Fixed) The help text and two test descriptions called `--dense-type 6` "Wendland C6"; they now follow the enum: 6 is Wendland C8, 5 is Wendland C6.

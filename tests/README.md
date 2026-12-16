@@ -28,7 +28,7 @@ regression tests for its bug fixes.
 - **T1** – argument validation: unknown flag, truncated `--bbox`, `--grid-dim 0` must be rejected.
 - **T2** – single-rank sparse extraction of particle type 0: particle count and a `.vdb` output.
 - **T3** – same for particle **type 1** (regression for the global-vs-compact particle-id bug — garbage/OOB before the fix).
-- **T4** – dense grid (WendlandC6, `--radius-const`, RAW dump) must be equal **within tolerance** (`compare_raw.py`) for 1..N MPI ranks — bit-identity is not expected because float accumulation order differs with rank count and OpenMP scheduling (regression for the MPI reduction/decomposition class of bugs; also caught the `LOG_MeasureStart/Stop` barrier deadlock).
+- **T4** – dense grid (WendlandC8 = `--dense-type 6`, `--radius-const`, RAW dump) must be equal **within tolerance** (`compare_raw.py`) for 1..N MPI ranks — bit-identity is not expected because float accumulation order differs with rank count and OpenMP scheduling (regression for the MPI reduction/decomposition class of bugs; also caught the `LOG_MeasureStart/Stop` barrier deadlock).
 - **T5** – k-NN radius sanity at 1 and 2 ranks (regression for the destroyed-candidate-list cycling bug: radius = 0 / rho = NaN). Skipped when the build has no cudakdtree/nanoflann.
 - **T6** – `--skip-cache-manager` streaming run must produce a grid equal within tolerance to the cached run (type 1 — also exercises the id fix).
 - **T7** – (not scripted) CPU vs GPU comparison; requires a GPU build.

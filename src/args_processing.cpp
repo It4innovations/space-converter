@@ -79,7 +79,7 @@ namespace space_converter {
 		// === Neighbor Search Options ===
 #if defined(WITH_CUDAKDTREE) || defined(WITH_NANOFLANN)
 		std::cout << "\t--calc-radius-neigh N              : Compute per-particle radius from N nearest neighbors" << std::endl;
-		std::cout << "\t--calc-radius-neigh-rho-kernel N   : SPH kernel for the k-NN density estimate [6=WendlandC6]" << std::endl;
+		std::cout << "\t--calc-radius-neigh-rho-kernel N   : SPH kernel for the k-NN density estimate (ids as --dense-type) [5=WendlandC6]" << std::endl;
 #endif
 		std::cout << "\t--calc-radius-neigh-file FILE      : Read/write precomputed radii (per-type .N.bin files)" << std::endl;
 
@@ -214,7 +214,7 @@ namespace space_converter {
 		std::cout << "      --output-path /tmp/out --grid-dim 500 --export-data 0 1" << std::endl;
 		std::cout << "  # Dense SPH grid (WendlandC6) of a zoom region:" << std::endl;
 		std::cout << "  space_converter --data-type GADGET_SIMPLE --gadget-file snap_091 --output-path /tmp/out \\" << std::endl;
-		std::cout << "      --grid-dim 500 --export-data 0 1 --dense-type 6 --bbox 450 500 470 510 560 530" << std::endl;
+		std::cout << "      --grid-dim 500 --export-data 0 1 --dense-type 5 --bbox 450 500 470 510 560 530" << std::endl;
 		std::cout << "  # Remote server for the bspace Blender addon:" << std::endl;
 		std::cout << "  space_converter --data-type GADGET_SIMPLE --gadget-file snap_091 --output-path /tmp/out --port 5000" << std::endl;
 		}
